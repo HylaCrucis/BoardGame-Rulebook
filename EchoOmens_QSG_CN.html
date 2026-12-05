@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo of Omens 快速入门指南</title>
+<style>
+:root{
+  --g-900:#120d0e;
+  --g-800:#1a1214;
+  --g-700:#261a1d;
+  --g-600:#3a2a2e;
+  --crimson:#8f2f2a;
+  --crimson-soft:#b05048;
+  --gold:#b98a3c;
+  --gold-soft:#d4a95e;
+  --gold-pale:#efd9ad;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --ink:#241d1c;
+  --ink-soft:#57494a;
+  --rule:#ddd2c2;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:#e9e3d8;
+  color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,"Times New Roman",serif;
+  font-size:16.5px;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  height:54px;
+  background:linear-gradient(180deg,#140d0f,#221518);
+  border-bottom:1px solid rgba(185,138,60,.55);
+}
+.topbar-inner{
+  max-width:1280px;margin:0 auto;height:100%;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:14px;letter-spacing:.3em;color:var(--gold-pale);text-transform:uppercase;
+}
+.brand-sub{
+  margin-left:16px;padding-left:16px;
+  border-left:1px solid rgba(255,255,255,.16);
+  font-size:12px;letter-spacing:.14em;color:#a3948b;
+  font-family:inherit;text-transform:none;
+}
+.topbar-meta{font-size:12px;letter-spacing:.22em;color:#a3948b;}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  background:
+    radial-gradient(900px 420px at 14% -12%, rgba(143,47,42,.4), transparent 70%),
+    radial-gradient(700px 400px at 88% 118%, rgba(185,138,60,.28), transparent 70%),
+    linear-gradient(158deg,#140d0f 0%,#2a1b1e 56%,#140d0f 100%);
+  border-bottom:3px solid var(--gold);
+  color:#f2ebdf;
+}
+.hero-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1.12fr .88fr;gap:52px;
+  padding:54px 48px 50px;align-items:center;
+}
+.eyebrow{
+  margin:0 0 18px;font-size:11.5px;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--gold-soft);
+}
+h1{
+  margin:0;font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(40px,5.4vw,64px);line-height:1.04;letter-spacing:.05em;
+  background:linear-gradient(180deg,#f6e3bd,#d4a95e 58%,#8f2f2a);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-cn{margin:16px 0 0;font-size:19px;letter-spacing:.14em;color:#efe4d2;}
+.hero-lead{margin:18px 0 0;max-width:46ch;font-size:15px;line-height:1.85;color:#cdc2bb;}
+.hero-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:26px 0 0;}
+.hero-meta li{
+  font-size:12px;letter-spacing:.1em;color:#e6cf9f;
+  border:1px solid rgba(185,138,60,.45);border-radius:2px;padding:4px 10px;
+}
+.hero-fig{margin:0;}
+.hero-fig img{
+  display:block;width:100%;height:auto;border-radius:3px;
+  border:1px solid rgba(185,138,60,.55);
+  box-shadow:0 18px 44px rgba(0,0,0,.5);
+}
+.hero-fig figcaption{
+  margin-top:10px;text-align:center;font-size:12px;letter-spacing:.14em;color:#9c9184;
+}
+
+/* ---------- 版式 ---------- */
+.layout{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:276px minmax(0,1fr);
+  background:var(--paper);
+  box-shadow:0 0 70px rgba(26,18,20,.22);
+}
+
+/* ---------- 左侧目录 ---------- */
+.toc{
+  position:sticky;top:54px;align-self:start;
+  height:calc(100vh - 54px);overflow-y:auto;
+  background:
+    radial-gradient(500px 300px at 50% 0%, rgba(143,47,42,.3), transparent 70%),
+    linear-gradient(180deg,#181012,#221518 60%,#140d0f);
+  border-right:1px solid rgba(185,138,60,.32);
+  padding:30px 18px 48px;
+}
+.toc-title{
+  margin:0 0 18px;padding:0 12px;
+  font-size:11.5px;letter-spacing:.34em;color:var(--gold-soft);text-transform:uppercase;
+}
+.toc-title::after{
+  content:"";display:block;margin-top:10px;height:1px;
+  background:linear-gradient(90deg,rgba(185,138,60,.7),transparent);
+}
+.toc nav{display:flex;flex-direction:column;gap:1px;}
+.toc a{
+  display:flex;gap:10px;align-items:baseline;
+  padding:6px 12px;text-decoration:none;
+  font-size:13.6px;letter-spacing:.05em;color:#b3a49d;
+  border-left:2px solid transparent;transition:.18s;
+}
+.toc a:hover{color:var(--gold-pale);background:rgba(143,47,42,.14);border-left-color:rgba(185,138,60,.6);}
+.toc a.active{color:#fff;background:rgba(143,47,42,.2);border-left-color:var(--gold);}
+.toc .no{
+  font-family:Georgia,serif;font-size:11px;color:#8a7a74;min-width:19px;
+}
+.toc a.active .no{color:var(--gold-soft);}
+.toc-foot{
+  margin:26px 12px 0;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.09);
+  font-size:11.6px;line-height:1.75;color:#8a7a74;
+}
+
+/* ---------- 正文 ---------- */
+.doc{padding:46px 56px 30px;min-width:0;}
+.sec{margin:0 0 54px;scroll-margin-top:70px;}
+.sec > h2{
+  margin:0 0 18px;display:flex;align-items:baseline;gap:14px;
+  font-size:26px;letter-spacing:.1em;color:var(--g-700);
+  padding-bottom:12px;border-bottom:2px solid var(--rule);
+  position:relative;
+}
+.sec > h2::before{
+  content:"";position:absolute;left:0;bottom:-2px;width:64px;height:2px;background:var(--crimson);
+}
+.sec > h2 .num{
+  font-family:Georgia,serif;font-size:13px;letter-spacing:.2em;
+  color:var(--gold);background:#f7efdd;border:1px solid rgba(185,138,60,.4);
+  border-radius:2px;padding:3px 8px;
+}
+.sec h3{
+  margin:26px 0 10px;font-size:17.5px;letter-spacing:.06em;color:var(--g-700);
+  padding-left:12px;border-left:3px solid var(--crimson-soft);
+}
+.sec h4{margin:20px 0 8px;font-size:15.6px;color:var(--g-700);letter-spacing:.04em;}
+.sec p{margin:11px 0;}
+.sec > .lead{
+  font-size:16.6px;color:#3b2f2e;line-height:1.9;
+  padding:2px 0 2px 16px;border-left:3px solid rgba(143,47,42,.3);
+  margin-bottom:20px;
+}
+.sec b,.sec strong{color:var(--g-700);}
+em{font-style:normal;color:var(--crimson);font-weight:600;}
+.ovl{color:var(--crimson);font-weight:700;}
+.chp{color:#3a6ea5;font-weight:700;}
+
+/* 提示框 */
+.callout{
+  margin:20px 0;padding:14px 20px;
+  background:#fbf3e6;border:1px solid rgba(185,138,60,.3);border-left:3px solid var(--gold);
+  border-radius:0 4px 4px 0;font-size:15px;
+}
+.callout .label{
+  display:block;margin-bottom:4px;font-size:11px;letter-spacing:.22em;color:var(--gold);
+}
+.side{
+  margin:16px 0;padding:11px 16px;
+  background:var(--paper-2);border-radius:3px;
+  font-size:14.4px;color:#5a4c48;
+}
+.side .label{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.2em;color:#8a7a66;}
+
+/* 译者注 */
+.tn{
+  margin:16px 0;padding:12px 16px;
+  background:#f4f3f6;border:1px dashed #c8c2d0;border-radius:3px;
+  font-size:14.2px;line-height:1.8;color:#4e4552;
+}
+.tn .label{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.2em;color:#7d7288;}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px;}
+th{
+  background:var(--g-700);color:var(--gold-pale);font-weight:400;
+  letter-spacing:.16em;font-size:12px;text-align:left;padding:10px 13px;
+}
+td{padding:9px 13px;border-bottom:1px solid #e8ddcd;vertical-align:top;color:#332a28;}
+tbody tr:nth-child(even){background:#f7f1e6;}
+td.n{white-space:nowrap;color:var(--crimson);font-family:Georgia,serif;}
+
+/* 列表 */
+ol.steps{list-style:none;padding:0;margin:16px 0;counter-reset:s;}
+ol.steps > li{
+  position:relative;padding:0 0 0 46px;margin:0 0 14px;line-height:1.85;
+}
+ol.steps > li::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;left:0;top:.2em;
+  width:27px;height:27px;line-height:25px;text-align:center;
+  font-family:Georgia,serif;font-size:13px;
+  color:var(--g-700);background:#f5ecdb;
+  border:1px solid rgba(143,47,42,.55);border-radius:50%;
+}
+ul.plain{margin:12px 0;padding-left:1.2em;}
+ul.plain li{margin:.35em 0;}
+
+/* 双栏卡 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0;}
+.duo.three{grid-template-columns:repeat(3,1fr);}
+.card{
+  background:#fffcf5;border:1px solid var(--rule);border-radius:4px;padding:16px 20px;
+}
+.card h5{
+  margin:0 0 8px;font-size:14.5px;letter-spacing:.12em;color:var(--g-700);
+  padding-bottom:6px;border-bottom:1px solid #efe5d3;font-weight:600;
+}
+.card ul{margin:0;padding-left:1.15em;font-size:14.4px;}
+.card li{margin:.3em 0;}
+
+/* 图标 */
+svg.ic{
+  width:1.06em;height:1.06em;vertical-align:-.18em;
+  display:inline-block;
+}
+.icolab{white-space:nowrap;}
+
+/* 图标定义表 */
+dl.icons{margin:16px 0;}
+dl.icons dt{
+  display:flex;align-items:center;gap:10px;
+  font-weight:600;color:var(--g-700);margin-top:13px;letter-spacing:.04em;
+  font-size:15.2px;
+}
+dl.icons dd{margin:2px 0 0 0;color:#332a28;font-size:14.8px;padding-left:28px;}
+
+/* 图片 */
+figure{margin:28px 0;padding:10px;background:#fffcf5;border:1px solid var(--rule);border-radius:4px;
+  box-shadow:0 10px 28px rgba(26,18,20,.09);}
+figure img{display:block;width:100%;height:auto;border-radius:2px;}
+figcaption{
+  margin-top:10px;padding:9px 4px 2px;border-top:1px solid #f0e6d4;
+  text-align:center;font-size:12.6px;letter-spacing:.1em;color:#7d7264;
+}
+
+/* 页脚 */
+.foot{
+  margin-top:26px;padding:26px 0 8px;border-top:1px solid var(--rule);
+  text-align:center;font-size:12.6px;letter-spacing:.12em;color:#7b8490;
+}
+.foot .mark{display:block;color:var(--crimson);letter-spacing:.4em;font-size:11px;margin-bottom:10px;}
+
+/* 声明 */
+.disclaimer{
+  margin:24px 0;padding:14px 20px;
+  border:1px dashed rgba(143,47,42,.5);border-radius:4px;
+  background:#fbf1ef;font-size:13.8px;color:#5a4442;line-height:1.85;
+}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr;}
+  .toc{position:static;height:auto;}
+  .hero-inner{grid-template-columns:1fr;padding:40px 28px;}
+  .doc{padding:34px 26px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SVG 图标库 ================= -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 光辉 Radiance：金色光芒 -->
+  <symbol id="i-rad" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="5" fill="#d4a53c"/>
+    <g stroke="#d4a53c" stroke-width="2" stroke-linecap="round">
+      <line x1="12" y1="1.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22.5"/>
+      <line x1="1.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22.5" y2="12"/>
+      <line x1="4.6" y1="4.6" x2="7" y2="7"/><line x1="17" y1="17" x2="19.4" y2="19.4"/>
+      <line x1="4.6" y1="19.4" x2="7" y2="17"/><line x1="17" y1="7" x2="19.4" y2="4.6"/>
+    </g>
+  </symbol>
+  <!-- 伤害 Damage：红色水滴 -->
+  <symbol id="i-dmg" viewBox="0 0 24 24">
+    <path d="M12 2.5 C12 2.5 19 11 19 15.5 A7 7 0 0 1 5 15.5 C5 11 12 2.5 12 2.5 Z" fill="#c0392b"/>
+  </symbol>
+  <!-- 命运 Fate：灰色四角星 -->
+  <symbol id="i-fate" viewBox="0 0 24 24">
+    <path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#9aa7b0"/>
+  </symbol>
+  <!-- 威胁 Threat：骨白骷髅 -->
+  <symbol id="i-thr" viewBox="0 0 24 24">
+    <path d="M12 2 a8 7.6 0 0 1 8 7.6 c0 3-1.6 4.9-3.4 6 V19 h-9.2 v-3.4 C5.6 14.5 4 12.6 4 9.6 A8 7.6 0 0 1 12 2 Z" fill="#ddd5c4"/>
+    <circle cx="9" cy="10" r="1.9" fill="#241d1c"/>
+    <circle cx="15" cy="10" r="1.9" fill="#241d1c"/>
+    <path d="M10.5 15.5 h3 l-.5 2 h-2 Z" fill="#241d1c"/>
+  </symbol>
+  <!-- 攻击 Attack：交叉双剑 -->
+  <symbol id="i-atk" viewBox="0 0 24 24">
+    <g stroke="#a83226" stroke-width="2.6" stroke-linecap="round">
+      <line x1="4" y1="4" x2="18.5" y2="18.5"/><line x1="20" y1="4" x2="5.5" y2="18.5"/>
+    </g>
+    <g stroke="#a83226" stroke-width="1.8" stroke-linecap="round">
+      <line x1="3" y1="8" x2="8" y2="3"/><line x1="16" y1="3" x2="21" y2="8"/>
+    </g>
+  </symbol>
+  <!-- 格挡 Block：盾 -->
+  <symbol id="i-blk" viewBox="0 0 24 24">
+    <path d="M12 2 L21 5.5 V12 C21 17.5 17 20.8 12 22.5 C7 20.8 3 17.5 3 12 V5.5 Z" fill="#84929c"/>
+    <path d="M12 4.5 L18.8 7.2 V12 C18.8 16 15.6 18.7 12 20.2 Z" fill="#6b7b86"/>
+  </symbol>
+  <!-- 秘法 Arcane：绿火 -->
+  <symbol id="i-arc" viewBox="0 0 24 24">
+    <path d="M12 2 C13 7 18 8.5 18 14 a6 6 0 0 1 -12 0 C6 11 8 9.5 8.5 7 C10 9 11 9.5 12 2 Z" fill="#2e9e6b"/>
+  </symbol>
+  <!-- 交涉 Diplomacy：卷轴 -->
+  <symbol id="i-dip" viewBox="0 0 24 24">
+    <rect x="5" y="4" width="14" height="16" rx="2" fill="#b8543a"/>
+    <rect x="8" y="8" width="8" height="1.6" fill="#f3d9c8"/>
+    <rect x="8" y="11.5" width="8" height="1.6" fill="#f3d9c8"/>
+    <rect x="8" y="15" width="5" height="1.6" fill="#f3d9c8"/>
+  </symbol>
+  <!-- 潜行 Stealth：面具 -->
+  <symbol id="i-ste" viewBox="0 0 24 24">
+    <path d="M3 8 C7 5 17 5 21 8 C21 15 17 20 12 21 C7 20 3 15 3 8 Z" fill="#7d5ba6"/>
+    <ellipse cx="9" cy="11" rx="2.2" ry="2.6" fill="#241d1c"/>
+    <ellipse cx="15" cy="11" rx="2.2" ry="2.6" fill="#241d1c"/>
+  </symbol>
+  <!-- 征集 Collect：圈+加号 -->
+  <symbol id="i-col" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.5" fill="none" stroke="#5c5347" stroke-width="2"/>
+    <line x1="12" y1="7.5" x2="12" y2="16.5" stroke="#5c5347" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="7.5" y1="12" x2="16.5" y2="12" stroke="#5c5347" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <!-- 抽牌 Draw -->
+  <symbol id="i-draw" viewBox="0 0 24 24">
+    <rect x="6" y="4" width="12" height="16" rx="1.6" fill="#5c5347"/>
+    <rect x="8.4" y="6.4" width="7.2" height="11.2" fill="#f3ecdc"/>
+    <path d="M12 9 v6 M9.5 12.5 h5" stroke="#5c5347" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <!-- 恢复 Recover：滴+弯箭 -->
+  <symbol id="i-rec" viewBox="0 0 24 24">
+    <path d="M10 5 C10 5 15 11 15 14.5 A5 5 0 0 1 5 14.5 C5 11 10 5 10 5 Z" fill="#c0392b"/>
+    <path d="M16 5 a5.5 5.5 0 0 1 4 5.2" fill="none" stroke="#5c5347" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20.8 7.6 l-.9 3 -2.7-1.5" fill="none" stroke="#5c5347" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <!-- 特殊 Special：双箭头 -->
+  <symbol id="i-spc" viewBox="0 0 24 24">
+    <path d="M5 4 l7 8 -7 8 M12 4 l7 8 -7 8" fill="none" stroke="#5c5347" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <!-- 调遣 Command：旗 -->
+  <symbol id="i-cmd" viewBox="0 0 24 24">
+    <line x1="6" y1="3" x2="6" y2="21" stroke="#5c5347" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M6 4 H19 L15.5 8.5 L19 13 H6 Z" fill="#5c5347"/>
+  </symbol>
+  <!-- 集结 Muster：城垛要塞 -->
+  <symbol id="i-mus" viewBox="0 0 24 24">
+    <path d="M4 21 V8 H7 V5 H9 V8 H11 V5 H13 V8 H15 V5 H17 V8 H20 V21 H15 V15 H9 V21 Z" fill="#5c5347"/>
+  </symbol>
+  <!-- 统治 Dominate：王冠 -->
+  <symbol id="i-dom" viewBox="0 0 24 24">
+    <path d="M3 18 L3.5 7 L8.5 11 L12 4 L15.5 11 L20.5 7 L21 18 Z" fill="#5c5347"/>
+    <rect x="3" y="19" width="18" height="2.2" rx="1" fill="#5c5347"/>
+  </symbol>
+  <!-- 狩猎 Hunt：爪痕 -->
+  <symbol id="i-hun" viewBox="0 0 24 24">
+    <g stroke="#5c5347" stroke-width="2.6" stroke-linecap="round">
+      <path d="M5 3 C7 9 8 15 6.5 21" fill="none"/>
+      <path d="M12 2 C14 8.5 15 15 13.5 21.5" fill="none"/>
+      <path d="M19 3 C21 9 22 15 20.5 21" fill="none"/>
+    </g>
+  </symbol>
+  <!-- 闪避 Evade：残影箭 -->
+  <symbol id="i-eva" viewBox="0 0 24 24">
+    <path d="M4 19 C7 15 8 12 8 5" fill="none" stroke="#5c5347" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M11 19 C14 15 15 12 15 5" fill="none" stroke="#9aa1a8" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M11.5 9.5 L15 4.5 L18 9" fill="none" stroke="#9aa1a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <!-- 抵抗 Resist：举拳 -->
+  <symbol id="i-res" viewBox="0 0 24 24">
+    <path d="M7 21 V12 L10 4 h4 v8 h3.5 a2 2 0 0 1 2 2.2 L18.8 21 Z" fill="#5c5347"/>
+  </symbol>
+  <!-- 探索 Quest：四角星（复用命运形，浅金） -->
+  <symbol id="i-que" viewBox="0 0 24 24">
+    <path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#c9a44e"/>
+  </symbol>
+  <!-- 侦察 Scout：眼 -->
+  <symbol id="i-sco" viewBox="0 0 24 24">
+    <path d="M2 12 C6 6 18 6 22 12 C18 18 6 18 2 12 Z" fill="#5c5347"/>
+    <circle cx="12" cy="12" r="3.4" fill="#f3ecdc"/>
+    <circle cx="12" cy="12" r="1.6" fill="#241d1c"/>
+  </symbol>
+  <!-- 摧毁 Destroy：骷髅+叉 -->
+  <symbol id="i-des" viewBox="0 0 24 24">
+    <path d="M12 2 a7 6.6 0 0 1 7 6.6 c0 2.6-1.4 4.2-2.9 5.2 V16.5 H7.9 V13.8 C6.4 12.8 5 11.2 5 8.6 A7 6.6 0 0 1 12 2 Z" fill="#5c5347"/>
+    <circle cx="9.4" cy="9" r="1.6" fill="#f3ecdc"/>
+    <circle cx="14.6" cy="9" r="1.6" fill="#f3ecdc"/>
+    <g stroke="#a83226" stroke-width="2.2" stroke-linecap="round">
+      <line x1="14" y1="17.5" x2="21" y2="22"/><line x1="21" y1="17.5" x2="14" y2="22"/>
+    </g>
+  </symbol>
+  <!-- 远征 Journey：路径 -->
+  <symbol id="i-jou" viewBox="0 0 24 24">
+    <path d="M4 20 C4 14 9 15 12 11 C14.5 7.6 13 5 19 4" fill="none" stroke="#5c5347" stroke-width="2" stroke-dasharray="3.2 2.6" stroke-linecap="round"/>
+    <circle cx="4" cy="20" r="2.4" fill="#5c5347"/>
+    <path d="M19 1.5 L22.4 4 L19 6.5 Z" fill="#5c5347"/>
+  </symbol>
+  <!-- 统率 Leadership：绶带章 -->
+  <symbol id="i-lea" viewBox="0 0 24 24">
+    <circle cx="12" cy="9" r="6" fill="#5c5347"/>
+    <circle cx="12" cy="9" r="3" fill="#f3ecdc"/>
+    <path d="M8.5 14 L6 22 L10 19.5 L12 22.5 L14 19.5 L18 22 L15.5 14 Z" fill="#5c5347"/>
+  </symbol>
+  <!-- 意志 Willpower：竖盾纹 -->
+  <symbol id="i-wil" viewBox="0 0 24 24">
+    <path d="M12 2 L20 5 V12 C20 17 16.5 20 12 22 C7.5 20 4 17 4 12 V5 Z" fill="#5c5347"/>
+    <path d="M12 5.5 L17 7.4 V12 C17 15.5 14.8 17.7 12 19.3 Z" fill="#f3ecdc"/>
+  </symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">ECHO OF OMENS<span class="brand-sub">快速入门指南</span></span>
+    <span class="topbar-meta">QUICKSTART RULES</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">Quickstart Rules · Read this First</p>
+      <h1>ECHO OF OMENS</h1>
+      <p class="hero-cn">Echo of Omens · 快速入门指南</p>
+      <p class="hero-lead">一款双人对战的非对称卡牌游戏：一方扮演精心布局的黑暗霸主，一方率领英雄踏上一场场凶险远征。本指南是精简规则摘要，助你快速开课。</p>
+      <ul class="hero-meta">
+        <li>2 名玩家</li>
+        <li>非对称对抗</li>
+        <li>卡牌游戏</li>
+        <li>黑暗奇幻</li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <img src="EchoOmens_QSG_images/page_01.jpg" alt="Echo of Omens 快速入门指南第 1 页：欢迎语、配件、标记类型、设置与场地布局">
+      <figcaption>原书第 1 页 · 欢迎、配件、设置与场地</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <p class="toc-title">目录</p>
+    <nav>
+      <a href="#s1"><span class="no">01</span>欢迎与使用指南</a>
+      <a href="#s2"><span class="no">02</span>配件与标记</a>
+      <a href="#s3"><span class="no">03</span>设置与场地</a>
+      <a href="#s4"><span class="no">04</span>卡牌类型与解剖</a>
+      <a href="#s5"><span class="no">05</span>胜利条件</a>
+      <a href="#s6"><span class="no">06</span>回合结构</a>
+      <a href="#s7"><span class="no">07</span>打出卡牌</a>
+      <a href="#s8"><span class="no">08</span>激活角色与能力时机</a>
+      <a href="#s9"><span class="no">09</span>结算图标</a>
+      <a href="#s10"><span class="no">10</span>远征</a>
+      <a href="#s11"><span class="no">11</span>挑战</a>
+      <a href="#s12"><span class="no">12</span>接下来 · 译名对照</a>
+    </nav>
+    <p class="toc-foot">非官方中文译文，仅供学习参考。原文与游戏版权归 Grand Games 所有。</p>
+  </aside>
+
+  <main class="doc">
+
+  <div class="disclaimer">
+    <b>声明</b>：本页为《Echo of Omens: Quickstart Rules》（© GG 2026）的非官方中文翻译，仅供学习交流与教学参考。游戏及原文版权归 Grand Games 与原作者所有；卡面文字以官方英文版为准。译文中卡名首次出现时保留英文原名。
+  </div>
+
+  <!-- ================= 01 ================= -->
+  <section class="sec" id="s1">
+    <h2><span class="num">01</span>欢迎与使用指南</h2>
+    <p class="lead">欢迎来到 <b>Echo of Omens</b>——一款设定在黑暗奇幻世界的双人卡牌游戏：在「凶兆陨落（Omenfall）」的末日劫后，世界正在苏醒。与大多数游戏不同，Echo of Omens 是<b>非对称</b>的：两名玩家遵循不同的规则，使用不同的组件、卡牌，追求不同的目标。</p>
+    <p>一名玩家扮演黑暗的<span class="ovl">霸主（Overlord）</span>，筹备阴毒的阴谋以确保统治。霸主派出凶险的副官与强大的守卫，布下暗藏的陷阱，阻止那些多管闲事的准英雄搅扰自己苦心经营的计划。</p>
+    <p>另一名玩家扮演无畏的<span class="chp">勇士（Champion）</span>，试图在霸主迫近的黑暗面前集结一支绝望的抵抗力量，率领一群英雄踏上凶险的远征，去挫败霸主的阴谋。</p>
+
+    <h3>使用本指南</h3>
+    <p>本文档是一份精简的规则摘要，用于高效地教会这款游戏。想要更深入的讲解以及其他学习材料，请访问 echoofomens.com。</p>
+  </section>
+
+  <!-- ================= 02 ================= -->
+  <section class="sec" id="s2">
+    <h2><span class="num">02</span>配件与标记</h2>
+    <h3>配件</h3>
+    <p>进行一局 Echo of Omens，你需要：</p>
+    <ul class="plain">
+      <li>四种标记：<b>光辉（Radiance）</b>、<b>伤害（Damage）</b>、<b>命运（Fate）</b>与<b>威胁（Threat）</b></li>
+    </ul>
+    <div class="duo">
+      <div class="card">
+        <h5>霸主一方</h5>
+        <ul>
+          <li>一副霸主牌库（overlord deck）</li>
+          <li>一副阴谋牌库（scheme deck）</li>
+          <li>一张双面霸主卡（overlord card）</li>
+          <li>一张要塞卡（stronghold card）</li>
+          <li>一张双面统治卡（domination card）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>勇士一方</h5>
+        <ul>
+          <li>一副勇士牌库（champion deck）</li>
+          <li>一张双面勇士卡（champion card）</li>
+          <li>一张抵抗卡（resistance card）</li>
+          <li>一张双面探索卡（quest card）</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>标记类型</h3>
+    <table>
+      <thead><tr><th style="width:30%">标记</th><th>图标</th><th>初始供应</th></tr></thead>
+      <tbody>
+        <tr><td>光辉 Radiance</td><td><span class="icolab"><svg class="ic"><use href="#i-rad"/></svg></span></td><td class="n">3</td></tr>
+        <tr><td>伤害 Damage</td><td><span class="icolab"><svg class="ic"><use href="#i-dmg"/></svg></span></td><td class="n">3</td></tr>
+        <tr><td>命运 Fate</td><td><span class="icolab"><svg class="ic"><use href="#i-fate"/></svg></span></td><td class="n">3</td></tr>
+        <tr><td>威胁 Threat</td><td><span class="icolab"><svg class="ic"><use href="#i-thr"/></svg></span></td><td class="n">3</td></tr>
+      </tbody>
+    </table>
+
+    <h3>关于图标与资源</h3>
+    <p><b>光辉</b><svg class="ic"><use href="#i-rad"/></svg> 是基础货币。<b>伤害</b><svg class="ic"><use href="#i-dmg"/></svg> 用于在卡牌上记录伤害。<span class="ovl">霸主</span>使用<b>威胁</b><svg class="ic"><use href="#i-thr"/></svg>、<span class="chp">勇士</span>使用<b>命运</b><svg class="ic"><use href="#i-fate"/></svg>，分别记录通向胜利的进度，并驱动其他卡牌专属能力。</p>
+    <p>整局游戏中，每当有玩家被指示<b>获得</b>光辉 <svg class="ic"><use href="#i-rad"/></svg>，或<b>把</b>伤害 <svg class="ic"><use href="#i-dmg"/></svg>、威胁 <svg class="ic"><use href="#i-thr"/></svg>、命运 <svg class="ic"><use href="#i-fate"/></svg> <b>放到</b>某张卡上，就从公共标记池取对应标记。每当有玩家被指示<b>支付、失去或移除</b>标记，则把它放回标记池。</p>
+    <p>玩家应把未花费的光辉 <svg class="ic"><use href="#i-rad"/></svg> 放在自己牌库旁的区域保管。</p>
+    <p><span class="chp">勇士</span>还有两种附加资源：<b>探索（Quest）</b><svg class="ic"><use href="#i-que"/></svg> 以把命运 <svg class="ic"><use href="#i-fate"/></svg> 放到探索卡上的方式记录；<b>抵抗（Resistance）</b><svg class="ic"><use href="#i-res"/></svg> 以把命运 <svg class="ic"><use href="#i-fate"/></svg> 放到抵抗卡上的方式记录。同样地，<span class="ovl">霸主</span>也有两种附加资源：<b>统治（Domination）</b><svg class="ic"><use href="#i-dom"/></svg> 以把威胁 <svg class="ic"><use href="#i-thr"/></svg> 放到统治卡上的方式记录；<b>要塞（stronghold）</b><svg class="ic"><use href="#i-mus"/></svg> 以把威胁 <svg class="ic"><use href="#i-thr"/></svg> 放到要塞卡上的方式记录。</p>
+    <div class="tn">
+      <span class="label">译者注</span>
+      原书把「stronghold」同时用于两张卡：要塞目标卡（The Stronghold）与其上的要塞资源槽。译文按语境分别作「要塞卡」「要塞（资源）」。
+    </div>
+  </section>
+
+  <!-- ================= 03 ================= -->
+  <section class="sec" id="s3">
+    <h2><span class="num">03</span>设置与场地</h2>
+    <h3>设置</h3>
+    <ol class="steps">
+      <li><b>创建标记池</b>：把所有标记放到两名玩家共享的标记池。</li>
+      <li><b>霸主设置</b>：<span class="ovl">霸主</span>面前有两个游戏区：<b>圣所（The Sanctum）</b>与<b>疆域（The Realm）</b>。
+        <ul class="plain">
+          <li>把要塞卡与统治卡放进疆域。</li>
+          <li>把霸主卡放进圣所。</li>
+          <li>把霸主牌库放在霸主的<b>右手边</b>。</li>
+          <li>把阴谋牌库洗混后放在霸主的<b>左手边</b>。</li>
+          <li>完成霸主卡背面的设置指示。</li>
+        </ul>
+        执行最后一条时，第一局游戏建议：<span class="ovl">霸主</span>从霸主牌库中找出副官 <b>Quarr Kendair（夸尔·肯代尔）</b>与 <b>Twilight Gateweaver（暮光织门者）</b>，正面朝上放进圣所，然后洗牌。随后霸主获得 4 <svg class="ic"><use href="#i-rad"/></svg>，获得 2 个要塞 <svg class="ic"><use href="#i-mus"/></svg>（即把 2 个威胁放到要塞卡上），并从霸主牌库抽 6 张牌。</li>
+      <li><b>勇士设置</b>：<span class="chp">勇士</span>的主要游戏区是<b>庇护所（The Haven）</b>。
+        <ul class="plain">
+          <li>把探索卡、抵抗卡与勇士卡放进庇护所。</li>
+          <li>把勇士牌库放在勇士的<b>右手边</b>。</li>
+          <li>完成勇士卡背面的设置指示。</li>
+        </ul>
+        执行最后一条时，第一局游戏建议：<span class="chp">勇士</span>从勇士牌库中找出盟友 <b>Voleff Clayy（沃莱夫·克雷）</b>与 <b>Argento（阿根托）</b>，正面朝上放进庇护所，然后洗牌。随后勇士获得 3 <svg class="ic"><use href="#i-rad"/></svg>，并抽 6 张牌。</li>
+    </ol>
+    <p>游戏准备就绪。<span class="ovl">霸主</span>执行第一个回合。</p>
+
+    <h3>三大场地</h3>
+    <div class="duo three">
+      <div class="card">
+        <h5>庇护所 The Haven</h5>
+        <ul>
+          <li><span class="chp">勇士</span>的英雄卡与资产卡打出后占据庇护所。</li>
+          <li>英雄卡在庇护所排成<b>前排</b>，（非附属）资产卡排在英雄身后的<b>后排</b>。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>疆域 The Realm</h5>
+        <ul>
+          <li><span class="ovl">霸主</span>的目标卡打出后占据疆域。</li>
+          <li>目标卡可由在此打出的遭遇卡防守，或由移入的反派卡防守。</li>
+          <li>防守卡放在它所防守的目标<b>正前方</b>。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>圣所 The Sanctum</h5>
+        <ul>
+          <li><span class="ovl">霸主</span>的反派卡与资产卡打出后占据圣所。</li>
+          <li>反派在结算其调遣图标时，可以从圣所移入疆域。</li>
+        </ul>
+      </div>
+    </div>
+    <figure>
+      <img src="EchoOmens_QSG_images/page_01.jpg" alt="原书第 1 页：设置流程与三大场地布局示意（庇护所／疆域／圣所、双方牌库与弃牌堆位置）">
+      <figcaption>原书第 1 页 · Set Up 布局示意：勇士与霸主的牌库、弃牌堆、目标与防守卡、英雄与反派摆放位置</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= 04 ================= -->
+  <section class="sec" id="s4">
+    <h2><span class="num">04</span>卡牌类型与解剖</h2>
+    <h3>卡牌类型</h3>
+    <p>Echo of Omens 有多种卡牌类型，各有不同用途。部分类型为某一方专属：</p>
+    <div class="duo three">
+      <div class="card">
+        <h5>双方共用</h5>
+        <ul>
+          <li>资产 Asset</li>
+          <li>事件 Event</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>霸主专属</h5>
+        <ul>
+          <li>反派：霸主卡、副官 Lieutenant</li>
+          <li>目标：要塞、统治、阴谋 Scheme、遭遇 Encounter</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>勇士专属</h5>
+        <ul>
+          <li>英雄：勇士卡、盟友 Ally</li>
+          <li>目标：探索、抵抗</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tn">
+      <span class="label">译者注</span>
+      目标（objective）指摆在疆域／庇护所、供双方征集与防守的大卡：霸主侧为要塞、统治、阴谋与（含在疆域的）遭遇；勇士侧为探索与抵抗。反派 = 霸主卡与副官；英雄 = 勇士卡与盟友。
+    </div>
+
+    <h3>卡牌解剖</h3>
+    <p>以原书标注为例，一张角色卡从上到下包含以下信息：</p>
+    <table>
+      <thead><tr><th style="width:8%">编号</th><th style="width:34%">部位</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>名称 Name</td><td></td></tr>
+        <tr><td class="n">2</td><td>副标题 Subtitle</td><td></td></tr>
+        <tr><td class="n">3</td><td>独特图标 Unique Icon</td><td>名字前的菱形标记</td></tr>
+        <tr><td class="n">4</td><td>派系 Aspect</td><td>如 Galgoidan、Midjari、Mamont</td></tr>
+        <tr><td class="n">5</td><td>卡牌类型 Card Type</td><td>如盟友、副官、遭遇</td></tr>
+        <tr><td class="n">6</td><td>费用 Cost</td><td>打出时支付的光辉数量</td></tr>
+        <tr><td class="n">7</td><td>统率 Leadership</td><td>霸主卡／勇士卡上的领导力上限值</td></tr>
+        <tr><td class="n">8</td><td>增援图标 Surge Icons</td><td>挑战中翻开的增援牌生效</td></tr>
+        <tr><td class="n">9</td><td>特性 Traits</td><td>如 Galgoidan • Soldier</td></tr>
+        <tr><td class="n">10</td><td>能力 Ability</td><td>文本框中的规则文字</td></tr>
+        <tr><td class="n">11</td><td>风味文字 Flavor Text</td><td>斜体背景描述，无规则效果</td></tr>
+        <tr><td class="n">12</td><td>意志 Willpower</td><td>激活时能结算的战术图标数量</td></tr>
+        <tr><td class="n">13</td><td>战术栏 Tactics Bar</td><td>激活时逐个结算的图标序列</td></tr>
+        <tr><td class="n">14</td><td>攻击 Attack</td><td>突袭挑战的伤害来源</td></tr>
+        <tr><td class="n">15</td><td>格挡 Block</td><td>抵御突袭伤害</td></tr>
+        <tr><td class="n">16</td><td>生命 Health</td><td>伤害达到或超过即被摧毁</td></tr>
+        <tr><td class="n">17</td><td>秘法技能 Arcane</td><td>潜入挑战的技能之一</td></tr>
+        <tr><td class="n">18</td><td>交涉技能 Diplomacy</td><td>潜入挑战的技能之一</td></tr>
+        <tr><td class="n">19</td><td>潜行技能 Stealth</td><td>潜入挑战的技能之一</td></tr>
+        <tr><td class="n">20</td><td>征集图标 Collect Icons</td><td>征集阶段结算</td></tr>
+        <tr><td class="n">21</td><td>结局图标 Outcome Icons</td><td>远征成功后结算</td></tr>
+      </tbody>
+    </table>
+
+    <h3>独特卡</h3>
+    <div class="callout">
+      <span class="label">UNIQUE CARDS</span>
+      有些卡是独特的，名字前带有独特图标。若一名玩家在场上有两张同名独特卡，必须<b>立即弃掉其中一张</b>。
+    </div>
+    <figure>
+      <img src="EchoOmens_QSG_images/page_02.jpg" alt="原书第 2 页：卡牌类型分类树、卡牌解剖 21 项标注、独特卡、胜利条件与回合结构">
+      <figcaption>原书第 2 页 · Card Types 分类树与 Card Anatomy 21 项标注</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= 05 ================= -->
+  <section class="sec" id="s5">
+    <h2><span class="num">05</span>胜利条件</h2>
+    <p class="lead">双方玩家都拥有多条通往胜利的路径。</p>
+    <h3>达成目标</h3>
+    <p><span class="ovl">霸主</span>获得 <b>12 个统治</b> <svg class="ic"><use href="#i-dom"/></svg> 时获胜。<span class="chp">勇士</span>获得 <b>12 个探索</b> <svg class="ic"><use href="#i-que"/></svg> 时获胜。</p>
+    <p>探索卡与统治卡都以<b>阶段 1</b>（stage 1）开局。当阶段 1 卡上放有的标记达到卡面所示数量时，把它翻到阶段 2，卡上所有标记保留。</p>
+    <p><em>获得统治与探索的关键，隐藏在霸主的阴谋卡之中。仔细研究它们。</em></p>
+    <h3>浴血取胜</h3>
+    <p><span class="ovl">霸主</span>摧毁勇士卡即获胜；<span class="chp">勇士</span>摧毁霸主卡即获胜。</p>
+    <p>角色卡上的伤害 <svg class="ic"><use href="#i-dmg"/></svg> 达到或超过其生命值时即被摧毁。</p>
+    <h3>末日降临</h3>
+    <p>若霸主需要从阴谋牌库抽一张阴谋卡，但牌库已空，「<b>末日（End of Days）</b>」发生。</p>
+    <p>此时，若<span class="chp">勇士</span>的抵抗 <svg class="ic"><use href="#i-res"/></svg> 多于<span class="ovl">霸主</span>的统治 <svg class="ic"><use href="#i-dom"/></svg>，<b>勇士获胜</b>；否则<b>霸主获胜</b>。</p>
+    <div class="callout">
+      <span class="label">注意</span>
+      末日降临时，勇士的探索 <svg class="ic"><use href="#i-que"/></svg> 不起任何作用。请提前筹划！
+    </div>
+  </section>
+
+  <!-- ================= 06 ================= -->
+  <section class="sec" id="s6">
+    <h2><span class="num">06</span>回合结构</h2>
+    <p class="lead">从<span class="ovl">霸主</span>开始，双方轮流行动，直至决出胜者。<b>轮到你的回合</b>时，按顺序执行以下阶段：</p>
+    <ol class="steps">
+      <li><b>征集阶段（Collect Phase）</b>：从左到右结算你目标卡上的每个征集图标。<span class="chp">勇士</span>从探索卡与抵抗卡征集；<span class="ovl">霸主</span>从要塞卡、统治卡与疆域中的阴谋卡征集。图标结算方式见第 09 节。</li>
+      <li><b>谋划阶段（Scheme Phase，仅霸主）</b>：<em>勇士不进行谋划。</em>查看阴谋牌库顶的两张牌：把其中一张正面朝上放进疆域，另一张放到阴谋牌库底。若牌库只剩一张，直接打出它；若一张不剩，末日发生，决出胜者。</li>
+      <li><b>重整阶段（Ready Phase）</b>：把你所有横置（exhausted）的卡转为重整（ready）。若这是<span class="ovl">霸主</span>的回合，把疆域中的所有反派（若有）移回圣所并重整。</li>
+      <li><b>行动阶段（Action Phase）</b>：执行任意数量的行动，可从以下选择：
+        <ul class="plain">
+          <li>打出你的一张卡</li>
+          <li>激活你的一名角色</li>
+          <li>结算你在场卡上的一条「行动（Action:）」文字能力</li>
+          <li>揭示一张遭遇（仅霸主）</li>
+        </ul>
+        只要条件允许，同一种行动可以重复选择。</li>
+      <li><b>弃牌阶段（Discard Phase）</b>：弃牌至手牌上限 <b>6</b> 张。</li>
+    </ol>
+    <p>你的回合结束，由对手行动。</p>
+
+    <h3>重整与横置</h3>
+    <p>在场上的角色、资产与遭遇，要么处于<b>重整</b>（ready，直立），要么处于<b>横置</b>（exhausted，侧向放置）。重整的角色才能被激活，重整的角色才贡献攻击与格挡。</p>
+    <figure>
+      <img src="EchoOmens_QSG_images/page_02.jpg" alt="原书第 2 页：胜利条件与回合结构五阶段">
+      <figcaption>原书第 2 页 · Winning the Game 与 Turn Structure</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= 07 ================= -->
+  <section class="sec" id="s7">
+    <h2><span class="num">07</span>打出卡牌</h2>
+    <p class="lead">打出大多数卡牌需要用光辉 <svg class="ic"><use href="#i-rad"/></svg> 支付费用；付不起费用就不能打出。以下卡牌类型从手牌打出。除非另有指示，卡牌进入场上时<b>重整且正面朝上</b>。</p>
+
+    <h3>资产</h3>
+    <p><span class="ovl">霸主</span>的资产进入圣所；<span class="chp">勇士</span>的资产进入庇护所。</p>
+
+    <h3>附属资产</h3>
+    <p>许多资产卡以「attach to（附属到）」开头，后接一个卡牌类型。若有，就把这张资产附到场上一张类型相符的卡上：把资产的一部分塞进所选卡的下方。场上没有类型相符的卡时，该资产不能打出。</p>
+    <p>一张卡离场时，附属在它上面的卡一并弃掉。</p>
+
+    <h3>事件</h3>
+    <p>事件打出时，结算其文本框中的效果，然后弃掉。有些事件作为行动打出，另一些事件卡则指定了必须打出它们的时机窗口。</p>
+
+    <h3>遭遇</h3>
+    <p>遭遇卡进入疆域，摆在<span class="ovl">霸主</span>任意一张目标卡的<b>正前方</b>。摆在目标正前方的遭遇就在<b>防守</b>那个目标。</p>
+    <p>打出遭遇时，<span class="ovl">霸主</span>可以把它<b>揭示</b>（unveiled，正面朝上）打出并支付其光辉 <svg class="ic"><use href="#i-rad"/></svg> 费用，或把它<b>遮蔽</b>（veiled，背面朝上）打出，改为支付 1 个要塞 <svg class="ic"><use href="#i-mus"/></svg>。霸主之后会有机会揭示这些遮蔽卡。对霸主而言，遮蔽打出遭遇通常更有利。</p>
+
+    <h3>副官与盟友</h3>
+    <p><span class="ovl">霸主</span>的副官（lieutenant）进入圣所；<span class="chp">勇士</span>的盟友（ally）进入庇护所。</p>
+
+    <h3>领导力上限</h3>
+    <p>霸主卡与勇士卡各有一个统率（leadership）值。若一名玩家场上卡牌（含霸主卡或勇士卡本身）的意志（willpower）总和超过其霸主卡或勇士卡上的领导力，<span class="ovl">霸主</span>必须从圣所弃掉副官、<span class="chp">勇士</span>必须从庇护所弃掉盟友，直至满足领导力上限。</p>
+    <div class="tn">
+      <span class="label">译者注</span>
+      原书此段把「leadership value」与「leadership limit」混用：卡面数值称统率，约束称领导力上限。超限是「必须立即弃到合规」的强制状态，不是每次都要结算的触发能力。
+    </div>
+    <figure>
+      <img src="EchoOmens_QSG_images/page_03.jpg" alt="原书第 3 页：打出卡牌、领导力上限、激活角色、结算图标列表与远征四步">
+      <figcaption>原书第 3 页 · Playing Cards、The Leadership Limit 与 Resolving Icons</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= 08 ================= -->
+  <section class="sec" id="s8">
+    <h2><span class="num">08</span>激活角色与能力时机</h2>
+    <h3>激活角色</h3>
+    <p>只有你在庇护所或圣所中的<b>重整</b>角色才能被激活。<em>疆域中的角色不能被激活。</em></p>
+    <p>激活一名角色时，在该角色的战术栏上结算<b>数量等于其意志值</b>的相邻图标。从左到右逐个结算，每个图标完全结算完毕再进行下一个，不能跳过图标。</p>
+    <p>当你结算完所有图标，或结算到卡片最右侧的图标时，激活结束（多余的意志作废）。除非该角色激活了<b>调遣（command）</b>或<b>远征（journey）</b>战术图标，否则将其横置。</p>
+
+    <h3>卡牌能力与时机</h3>
+    <p>大多数卡牌的文本框里印有能力。有些能力作为行动触发，另一些则指定了可使用的特定游戏步骤。这些时机窗口由以下粗体词标示：</p>
+    <table>
+      <thead><tr><th style="width:34%">时机词</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td>行动 Action:</td><td>只能在你回合的行动阶段作为行动使用。</td></tr>
+        <tr><td>远征 Journey:</td><td>这张卡在某次远征中时结算一次。</td></tr>
+        <tr><td>任意远征 Any Journey:</td><td>在任意一次远征中结算一次。</td></tr>
+        <tr><td>挑战 Challenge:</td><td>这张卡在某次挑战中时结算一次。</td></tr>
+        <tr><td>任意挑战 Any Challenge:</td><td>在任意一次挑战中结算一次。</td></tr>
+        <tr><td>突袭挑战 Assault Challenge:</td><td>这张卡在某次突袭挑战中时结算一次。</td></tr>
+        <tr><td>潜入挑战 Infiltration Challenge:</td><td>这张卡在某次潜入挑战中时结算一次。</td></tr>
+        <tr><td>被摧毁时 Destroyed:</td><td>这张卡被摧毁后立即结算。</td></tr>
+        <tr><td>揭示时 Unveil:</td><td>这张遭遇在挑战中被揭示后立即结算。</td></tr>
+        <tr><td>调遣 Command:</td><td>反派在某目标卡处执行调遣后，立即在该目标卡（或反派卡，或两者）上结算。</td></tr>
+      </tbody>
+    </table>
+    <p>若某能力带有横置图标，则只有当其操控者<b>横置该卡</b>时才能使用。</p>
+  </section>
+
+  <!-- ================= 09 ================= -->
+  <section class="sec" id="s9">
+    <h2><span class="num">09</span>结算图标</h2>
+    <p class="lead">以下图标在三种情形下结算：a) 结算角色的战术图标时；b) 征集阶段结算征集图标时；c) 远征结束步骤结算结局图标时。每个图标必须完全结算后再进行下一个。</p>
+    <dl class="icons">
+      <dt><svg class="ic"><use href="#i-rad"/></svg> 获得光辉 Gain Radiance</dt>
+      <dd>你可以获得 1 <svg class="ic"><use href="#i-rad"/></svg>。</dd>
+      <dt><svg class="ic"><use href="#i-draw"/></svg> 抽牌 Draw Card</dt>
+      <dd>你可以从你的牌库顶抽 1 张牌。</dd>
+      <dt><svg class="ic"><use href="#i-rec"/></svg> 恢复 Recover</dt>
+      <dd>你可以从这张卡上移除 1 <svg class="ic"><use href="#i-dmg"/></svg>。</dd>
+      <dt><svg class="ic"><use href="#i-spc"/></svg> 特殊 Special</dt>
+      <dd>你可以结算这张卡文本框中的 <svg class="ic"><use href="#i-spc"/></svg>（特殊）能力。</dd>
+      <dt><svg class="ic"><use href="#i-cmd"/></svg> 调遣 Command</dt>
+      <dd><span class="ovl">霸主</span>可以把这名反派移入疆域去<b>防守</b>一个目标：把该反派<b>以重整状态</b>放到那个目标前方。执行过调遣图标的反派在激活后不横置。</dd>
+      <dt><svg class="ic"><use href="#i-thr"/></svg> 威吓 Threaten</dt>
+      <dd><span class="ovl">霸主</span>可以把 1 <svg class="ic"><use href="#i-thr"/></svg> 放到任意英雄卡上。</dd>
+      <dt><svg class="ic"><use href="#i-mus"/></svg> 集结 Muster</dt>
+      <dd><span class="ovl">霸主</span>可以获得 1 个要塞 <svg class="ic"><use href="#i-mus"/></svg>。</dd>
+      <dt><svg class="ic"><use href="#i-dom"/></svg> 统治 Dominate</dt>
+      <dd><span class="ovl">霸主</span>可以获得 1 <svg class="ic"><use href="#i-dom"/></svg>。</dd>
+      <dt><svg class="ic"><use href="#i-hun"/></svg> 狩猎 Hunt</dt>
+      <dd><span class="ovl">霸主</span>可以让该目标处的重整反派，对庇护所中的英雄发起一次<b>狩猎挑战（Hunt Challenge）</b>（见后文）。</dd>
+      <dt><svg class="ic"><use href="#i-eva"/></svg> 闪避 Evade</dt>
+      <dd><span class="chp">勇士</span>可以从这张卡上移除 1 <svg class="ic"><use href="#i-thr"/></svg>。</dd>
+      <dt><svg class="ic"><use href="#i-res"/></svg> 抵抗 Resist</dt>
+      <dd><span class="chp">勇士</span>可以获得 1 <svg class="ic"><use href="#i-res"/></svg>。</dd>
+      <dt><svg class="ic"><use href="#i-que"/></svg> 探索 Quest</dt>
+      <dd><span class="chp">勇士</span>可以获得 1 <svg class="ic"><use href="#i-que"/></svg>。</dd>
+      <dt><svg class="ic"><use href="#i-sco"/></svg> 侦察 Scout</dt>
+      <dd><span class="chp">勇士</span>可以查看一张遮蔽的遭遇，然后把它背面朝上放回疆域。</dd>
+      <dt><svg class="ic"><use href="#i-des"/></svg> 摧毁 Destroy</dt>
+      <dd>摧毁这张卡（弃掉）。<b>这不是可选效果。</b>当一个目标被摧毁时，把它前方所有防守中的已揭示遭遇与反派移到要塞卡；遮蔽的遭遇卡则弃掉。</dd>
+      <dt><svg class="ic"><use href="#i-jou"/></svg> 远征 Journey</dt>
+      <dd><span class="chp">勇士</span>可以让这名英雄发起一次远征（Journey）。</dd>
+    </dl>
+    <p>当图标带有数值修饰时，把效果重复对应次数以完成该战术。若数值为负，改为<b>失去</b>或<b>移除</b>所示数量的资源。</p>
+  </section>
+
+  <!-- ================= 10 ================= -->
+  <section class="sec" id="s10">
+    <h2><span class="num">10</span>远征</h2>
+    <p class="lead">Echo of Omens 的核心是<b>远征（Journey）</b>。每次远征的成败往往直接决定整局游戏的走向。当一名英雄结算了远征图标 <svg class="ic"><use href="#i-jou"/></svg>，远征开始。按以下四步执行：</p>
+    <ol class="steps">
+      <li><b>勇士筹备（Champion Prepare）</b>：<span class="chp">勇士</span>必须做出 3 个选择并宣告：
+        <ul class="plain">
+          <li><b>目的地（Destination）</b>——从霸主的目标（即霸主的阴谋卡、要塞卡或统治卡）中选择一个作为本次远征的目的地。</li>
+          <li><b>英雄（Heroes）</b>——选择任意数量的<b>重整</b>英雄加入远征。结算远征图标的那名英雄必须加入。这些英雄现在从庇护所移入疆域；远征结束前<b>不要</b>横置他们。</li>
+          <li><b>挑战类型（Challenge Type）</b>——二选一：<b>突袭（Assault）</b>或<b>潜入（Infiltration）</b>。这是远征第 3 步使用的挑战类型。</li>
+        </ul>
+        <em>突袭</em>挑战血腥激烈，靠你卡牌上的攻击图标取胜；<em>潜入</em>挑战则用技能图标不战而屈人之兵。</li>
+      <li><b>霸主筹备（Overlord Prepare）</b>：<span class="ovl">霸主</span>可以选出防守目的地目标的任意遮蔽遭遇，逐张揭示并支付其费用。</li>
+      <li><b>结算一次挑战（Resolve a Challenge）</b>：若目的地至少有一名正面朝上的防守者，就由远征中的英雄对防守者（即目的地目标处的反派与已揭示遭遇）发起所选类型（突袭或潜入）的挑战。目的地没有正面朝上的防守者时，跳过本步进入远征结束步骤。</li>
+      <li><b>远征结束（End of Journey）</b>：挑战结束后，若目的地目标处不再有<b>重整</b>防守者，本次远征<b>成功</b>；否则<b>失败</b>。
+        <ul class="plain">
+          <li>成功：结算目标卡上的每个结局图标，然后让远征中的每名英雄横置着返回庇护所。</li>
+          <li>失败：让远征中的每名英雄横置着返回庇护所。</li>
+        </ul></li>
+    </ol>
+    <div class="callout">
+      <span class="label">结局图标 OUTCOME ICONS</span>
+      目标卡底部的结局图标在远征成功后结算，是双方积分引擎的核心。
+    </div>
+  </section>
+
+  <!-- ================= 11 ================= -->
+  <section class="sec" id="s11">
+    <h2><span class="num">11</span>挑战</h2>
+    <p class="lead">挑战会在结算狩猎与远征图标时发生，也可能由其他游戏效果引发。无论何种效果发起挑战，都会指明挑战中的英雄、反派与遭遇，以及<b>挑战类型</b>（突袭 Assault、潜入 Infiltration 或狩猎 Hunt）。以下规则适用于<b>突袭</b>与<b>潜入</b>挑战；<b>狩猎</b>挑战的规则不在本快速入门中详述。</p>
+    <p>结算一次突袭或潜入挑战，依次完成以下步骤：</p>
+    <ol class="steps">
+      <li><b>勇士增援（Champion Surge）</b>：<span class="chp">勇士</span>可以支付任意数量的抵抗 <svg class="ic"><use href="#i-res"/></svg>（从抵抗卡上移除命运 <svg class="ic"><use href="#i-fate"/></svg> 标记），从手牌把同等数量的牌<b>背面朝上</b>放到桌上。这些是本次挑战中<span class="chp">勇士</span>的<b>增援牌（surge cards）</b>。</li>
+      <li><b>霸主增援（Overlord Surge）</b>：<span class="ovl">霸主</span>可以支付任意数量的要塞 <svg class="ic"><use href="#i-mus"/></svg>（从要塞卡上移除威胁 <svg class="ic"><use href="#i-thr"/></svg> 标记），从手牌把同等数量的牌<b>背面朝上</b>放到桌上。这些是本次挑战中<span class="ovl">霸主</span>的<b>增援牌</b>。</li>
+      <li><b>增援揭示（Surge Reveal）</b>：双方同时翻开各自的增援牌。增援牌的光辉 <svg class="ic"><use href="#i-rad"/></svg> 费用<b>无需</b>支付。本次挑战中，这些卡上只有增援图标有效果。</li>
+      <li><b>对决（Confrontation）</b>：按挑战类型不同，本步结算方式不同（见下）。</li>
+    </ol>
+
+    <h3>潜入 Infiltration</h3>
+    <p>结算潜入挑战时，先计算<span class="chp">勇士</span>的可用技能点：</p>
+    <div class="act">
+      <h4><span class="k">计算技能点</span>Calculating Skill Points</h4>
+      <p>共有 3 种技能：<b>秘法（Arcane）</b><svg class="ic"><use href="#i-arc"/></svg>、<b>交涉（Diplomacy）</b><svg class="ic"><use href="#i-dip"/></svg>、<b>潜行（Stealth）</b><svg class="ic"><use href="#i-ste"/></svg>。</p>
+      <p>对每种技能，<span class="chp">勇士</span>对挑战中的卡执行以下操作：</p>
+      <ul class="plain">
+        <li>把每名英雄该技能的数值相加；</li>
+        <li>加上勇士增援牌上该技能的增援图标；</li>
+        <li>减去霸主增援牌上该技能的增援图标。</li>
+      </ul>
+      <p>这就是<span class="chp">勇士</span>本次挑战中每种技能的技能点。</p>
+    </div>
+    <p>接着，<span class="chp">勇士</span>可以花费技能点来<b>横置（exhaust）</b>防守者。横置一名防守者，所需技能点数量必须等于其对应的技能值。横置一名防守者后，剩余技能点可用于横置下一名，依此类推，直至技能点用完。未用完的技能点作废。</p>
+
+    <h3>突袭 Assault</h3>
+    <p>结算突袭挑战时，先由<span class="chp">勇士</span>计算对<span class="ovl">霸主</span>防守者造成的突袭伤害：</p>
+    <div class="act">
+      <h4><span class="k">计算突袭伤害</span>Calculating Assault Damage</h4>
+      <p><span class="chp">勇士</span>对挑战中的卡执行以下操作：</p>
+      <ul class="plain">
+        <li>把每名<b>重整</b>英雄的攻击 <svg class="ic"><use href="#i-atk"/></svg> 值相加；</li>
+        <li>加上勇士增援牌上的攻击 <svg class="ic"><use href="#i-atk"/></svg> 增援图标；</li>
+        <li>减去霸主<b>重整</b>防守者的格挡 <svg class="ic"><use href="#i-blk"/></svg> 值；</li>
+        <li>减去霸主增援牌上的格挡 <svg class="ic"><use href="#i-blk"/></svg> 增援图标。</li>
+      </ul>
+      <p>最终的攻击 <svg class="ic"><use href="#i-atk"/></svg> 值就是<span class="chp">勇士</span>将对霸主防守者造成的突袭伤害。</p>
+    </div>
+    <p>然后，<span class="ovl">霸主</span>按前述规则计算对挑战中英雄造成的<b>反击伤害（retaliation damage）</b>：</p>
+    <div class="act">
+      <h4><span class="k">计算反击伤害</span>Calculating Retaliation Damage</h4>
+      <p><span class="ovl">霸主</span>对挑战中的卡执行以下操作：</p>
+      <ul class="plain">
+        <li>把每名<b>重整</b>防守者的攻击 <svg class="ic"><use href="#i-atk"/></svg> 值相加；</li>
+        <li>加上霸主增援牌上的攻击 <svg class="ic"><use href="#i-atk"/></svg> 增援图标；</li>
+        <li>减去勇士<b>重整</b>英雄的格挡 <svg class="ic"><use href="#i-blk"/></svg> 值；</li>
+        <li>减去勇士增援牌上的格挡 <svg class="ic"><use href="#i-blk"/></svg> 增援图标。</li>
+      </ul>
+      <p>最终的攻击 <svg class="ic"><use href="#i-atk"/></svg> 值就是<span class="ovl">霸主</span>将对挑战中英雄造成的反击伤害。</p>
+    </div>
+    <p>最后，<span class="chp">勇士</span>把突袭伤害（以伤害 <svg class="ic"><use href="#i-dmg"/></svg> 形式）分配到挑战中的防守者上，分配方式由勇士选择；随后<span class="ovl">霸主</span>把反击伤害（以伤害 <svg class="ic"><use href="#i-dmg"/></svg> 形式）分配到挑战中的英雄上，分配方式由霸主选择。</p>
+    <div class="callout">
+      <span class="label">记住</span>
+      只要一张卡上的伤害 <svg class="ic"><use href="#i-dmg"/></svg> 总数达到或超过其生命值，它就被摧毁（弃掉）。
+    </div>
+    <p>对决步骤结束时，把所有增援牌弃掉。</p>
+    <figure>
+      <img src="EchoOmens_QSG_images/page_04.jpg" alt="原书第 4 页：挑战四步、潜入技能点计算、突袭与反击伤害计算、接下来">
+      <figcaption>原书第 4 页 · Challenges 四步与伤害计算</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= 12 ================= -->
+  <section class="sec" id="s12">
+    <h2><span class="num">12</span>接下来 · 译名对照</h2>
+    <p class="lead">你已经掌握了开第一局所需的全部信息！如果想看实战演示，官方还附有一份「对局示例（Examples of Play）」，完整走一遍样例局中的 2 个回合。完整规则、更多对局示例、组牌指南与组织赛信息，请访问 echoofomens.com。</p>
+
+    <h3>译名对照表</h3>
+    <table>
+      <thead><tr><th style="width:36%">英文</th><th>中文译名</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Echo of Omens</td><td>不译，保留英文</td></tr>
+        <tr><td class="n">Omenfall</td><td>凶兆陨落</td></tr>
+        <tr><td class="n">Overlord</td><td>霸主</td></tr>
+        <tr><td class="n">Champion</td><td>勇士</td></tr>
+        <tr><td class="n">The Sanctum</td><td>圣所</td></tr>
+        <tr><td class="n">The Realm</td><td>疆域</td></tr>
+        <tr><td class="n">The Haven</td><td>庇护所</td></tr>
+        <tr><td class="n">The Stronghold / stronghold card</td><td>要塞卡（霸主目标）</td></tr>
+        <tr><td class="n">The Domination / domination</td><td>统治卡 / 统治（资源）</td></tr>
+        <tr><td class="n">Scheme</td><td>阴谋</td></tr>
+        <tr><td class="n">Encounter</td><td>遭遇</td></tr>
+        <tr><td class="n">Lieutenant</td><td>副官</td></tr>
+        <tr><td class="n">Ally</td><td>盟友</td></tr>
+        <tr><td class="n">Villain</td><td>反派</td></tr>
+        <tr><td class="n">Hero</td><td>英雄</td></tr>
+        <tr><td class="n">Asset / Event</td><td>资产 / 事件</td></tr>
+        <tr><td class="n">Quest</td><td>探索（勇士目标与资源）</td></tr>
+        <tr><td class="n">Resistance</td><td>抵抗（勇士资源）</td></tr>
+        <tr><td class="n">Radiance</td><td>光辉</td></tr>
+        <tr><td class="n">Damage</td><td>伤害</td></tr>
+        <tr><td class="n">Fate</td><td>命运</td></tr>
+        <tr><td class="n">Threat</td><td>威胁</td></tr>
+        <tr><td class="n">Veiled / Unveiled</td><td>遮蔽 / 揭示</td></tr>
+        <tr><td class="n">Ready / Exhausted</td><td>重整 / 横置</td></tr>
+        <tr><td class="n">Surge cards</td><td>增援牌</td></tr>
+        <tr><td class="n">Willpower / Leadership</td><td>意志 / 统率</td></tr>
+        <tr><td class="n">Tactics Bar</td><td>战术栏</td></tr>
+        <tr><td class="n">Journey</td><td>远征</td></tr>
+        <tr><td class="n">Challenge / Assault / Infiltration / Hunt</td><td>挑战 / 突袭 / 潜入 / 狩猎</td></tr>
+        <tr><td class="n">End of Days</td><td>末日</td></tr>
+        <tr><td class="n">Collect / Scheme / Ready / Action / Discard Phase</td><td>征集 / 谋划 / 重整 / 行动 / 弃牌阶段</td></tr>
+        <tr><td class="n">Aspect / Traits</td><td>派系 / 特性</td></tr>
+        <tr><td class="n">Galgoidan · Midjari · Mamont · Nynock · Clayy</td><td>派系与姓氏名，保留原文</td></tr>
+      </tbody>
+    </table>
+
+    <div class="tn">
+      <span class="label">译者注 · 已知保留问题</span>
+      原书 p.2 的卡牌解剖编号 14/15/16 在两张示例卡上重复圈注（攻击/格挡/生命在两张卡上各标一次），p.2 文本层的「ABILITIES AND TIMING」部分词条（Journey 系列时机词）在 p.3 有完整列表，本页 08 节已全数收录。原书个别排版笔误（如「journeny」）不影响规则含义，未随译。
+    </div>
+  </section>
+
+  <div class="foot">
+    <span class="mark">ECHO OF OMENS</span>
+    非官方中文快速入门 · 仅供学习参考 · 原文 © GG 2026
+  </div>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function sync(){
+    var y = window.scrollY + 90, idx = 0;
+    for (var i = 0; i < secs.length; i++){ if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  sync();
+})();
+</script>
+</body>
+</html>
