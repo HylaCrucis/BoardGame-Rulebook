@@ -80,10 +80,11 @@
 | 英文 | 锁定译法 | 说明 |
 |------|---------|------|
 | River track | 河道 | Vodnik 街区主轨道 |
-| River Milestone token | 河道里程碑标记 | 河上的进度奖 |
+| River Milestone token | 河道里程碑标记 | 河上的进度奖；新版将 2 波／4 波两叠分置于河道中段与末端 |
+| River Milestone token stack | 河道里程碑标记堆 | 小船越过一叠时选 1 枚作为里程碑；旧版误作单独地名「水坝（weir）」 |
 | Whirl | 漩涡 | 河上的特殊格 |
-| Weir | 水坝 | 河上可触发里程碑的位置 |
-| Mill Wheel | 水车轮盘 | Vodnik 街区奖励盘 |
+| Weir | 水坝 | 旧版（Zhan_Shi 电子版）用词；新版（Capstone）已并入「河道里程碑标记堆」，中文版正文随新版改称标记堆 |
+| Mill Wheel | 水车轮盘 | Vodnik 街区奖励盘；搬运奖励标记时是移到顺时针方向**下一个空格** |
 | Reward token（Vodnik） | 奖励标记 | 水车轮盘上 5 张的标记物 |
 | River Variety Token | 河道多变标记 | Setup 可选多变配置 |
 | Mug card slot | 酒杯卡槽 | Vodnik 街区存放 Mug 卡的位置 |
@@ -96,7 +97,7 @@
 | Golem meeple | 魔像米宝 | 市集中央的指示物 |
 | Worker Priority tile | 工人优先级片 | 决定每种工人在市集步数的片 |
 | Guild | 行会 | 4 种行会符号（角/橙、蓝、绿、紫等具体颜色按图） |
-| Guild contract | 行会合同 | 同上 |
+| Guild contract | 行会合同 | 旧版用词；新版改为「收集行会符号（Guild symbols）」，中文版正文已随新版 |
 | Bridge Milestone | 桥梁里程碑 | 魔像街区的进度奖（每对桥段可触发） |
 | Bridge slot | 桥位 | 河道上的桥段放置位 |
 | Bridge tiles slots | 桥段放置槽 | 同上 |
@@ -157,7 +158,7 @@
 
 | 英文 | 锁定译法 | 说明 |
 |------|---------|------|
-| home worker | 主街区工人 | 工人种类对应的 home neighborhood |
+| home worker | 本地工人 | 工人种类对应的 home neighborhood |
 | any worker symbol | 任意工人符号 | 卡牌上接受任何工人的标识 |
 | "Don't feel like reading the rules? Watch the video tutorial." | 「不想看规则？观看视频教程。」 | 封面提示语（保留原文链接/二维码） |
 | "Set foot in mythical Prague..." | 「踏入神秘的布拉格……」 | 出版商描述（保留原 flavor） |
