@@ -73,6 +73,9 @@
   .tip b{color:var(--gold);}
   .note{background:#f4f1ec;border:1px solid var(--line);border-radius:9px;padding:10px 15px;
     margin:12px 0;font-size:14px;color:#514844;}
+  .tn{background:#f4f1ec;border:1px solid var(--line);border-left:5px solid var(--purple);
+    padding:11px 16px;border-radius:0 10px 10px 0;margin:13px 0;font-size:14px;color:#514844;}
+  .tn b{color:var(--purple);}
   table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--paper);}
   th,td{border:1px solid var(--line2);padding:8px 11px;text-align:left;vertical-align:top;}
   th{background:#f4e9dd;color:#5d4022;font-weight:700;}
@@ -355,7 +358,7 @@
 <h3>4.2 阶段内的判定顺序</h3>
 <ol>
   <li>准备阶段先逐张抽牌并放置，弃牌方结束抽牌步骤；其后按任意顺序结算探险牌、风暴与三个基地的探险奖励。<span class="pg">p.6</span><span class="pg">p.7</span></li>
-  <li>规划阶段先自公共供应取 2 名己方探险者置于预备区，再自公共牌堆抽 5 张并选定保留数量。<span class="pg">p.9</span></li>
+  <li>规划阶段先自公共供应取 2 名己方探险者置于预备区，再自公共牌堆抽 5 张并选定保留数量。公共牌堆只由探险牌与项目牌组成，规划阶段保留的是卡牌，不含站点。<span class="pg">p.4</span><span class="pg">p.9</span></li>
   <li>行动阶段每次放置探险者时，先获得位置奖励，再执行该行动位的齿轮效果；购买卡牌须先满足条件并支付费用。<span class="pg">p.10</span><span class="pg">p.13</span></li>
   <li>跳过时把版图上全部风暴与探险牌置于个人弃牌堆，可保留 1 名未用探险者至下一轮，其余未用探险者与站点不予保留。<span class="pg">p.16</span></li>
   <li>全员跳过后检查里程碑阶段；随后移交起始标记、推进轮次标记，再开始新一轮准备阶段。<span class="pg">p.16</span></li>
@@ -397,8 +400,9 @@
 <p>探索新冰原时，把 1 名探险者置于最近的未探索冰原，即设置时最先摆放的那一块，沿红色标记判定；获得 1 个雷达板块，把该冰原翻至已探索面，再把探险者移至带脚印图标的格子。新冰原的齿轮行动位自此刻起对全员开放。全部冰原探索完毕后，按设置步骤在末块冰原旁补放新冰原。陨石与已探索冰原相邻即视为已探索。<span class="pg">p.11</span></p>
 
 <h3>5.2 · 建站点</h3>
-<div class="why"><span class="wt">作用</span>把规划阶段购入的站点转为版图上的站点基地，既提供终局胜利点与在场计数，又新增一块全员可用的已探索冰原。站点基地的工程师图标数由版图工程师图标总数封顶，因此专家与探险牌的积累直接决定可建基地的等级。<span class="pg">p.11</span></div>
+<div class="why"><span class="wt">作用</span>把准备阶段用「机库」购入、已放入预备区的站点转为版图上的站点基地，既提供终局胜利点与在场计数，又新增一块全员可用的已探索冰原。站点基地的工程师图标数由版图工程师图标总数封顶，因此专家与探险牌的积累直接决定可建基地的等级。<span class="pg">p.7</span><span class="pg">p.11</span></div>
 <p>规划阶段购入站点后，本行动可建造 1 个站点基地。数出你的版图上工程师图标总数——包括你的专家区（起始已印 1 个）与你的正面探险牌——取一张工程师图标数不超过该总数的站点基地，可选你的个人 4 块双面站点基地的任一面，或公共牌堆中面朝下的站点基地。基地至少有一条边接触已探索冰原；把你的站点置于基地对应空格，作为奖励执行一个相邻已探索冰原的齿轮效果。该基地此后视为已探索冰原，其行动位对全员开放。<span class="pg">p.11</span></p>
+<div class="tn"><b>【译者注】</b>原书此处写的是「若你在规划阶段购买了站点」，但站点无法在规划阶段买到：公共牌堆只由探险牌与项目牌组成，风暴牌只在各自的起始牌组中，站点是个人配件、从不进入牌堆。购买站点的时机是准备阶段结束的探险奖励中用「机库」购买，站点随即放入你的预备区（第 7 页）；原书第 24 页速查表写的也是「从你的预备区取一个站点」，与第 7 页一致。本节按原文保留「规划阶段」的表述，实际执行以「预备区中已有站点」为准：预备区没有站点就不能执行此行动。<span class="pg">p.7</span><span class="pg">p.11</span><span class="pg">p.24</span></div>
 
 <h3>5.3 · 升级站点</h3>
 <div class="why"><span class="wt">作用</span>以建材与在场换取一次性奖励，并把升级移出版图计入终局胜利点。三级升级必须逐级建造，故同一站点需连续投入三个行动；相邻的两个己方升级站点在终局各扣 3 胜利点，构成站点布局的约束。<span class="pg">p.12</span></div>
@@ -633,7 +637,7 @@
   <li>三个基地仅在未被风暴覆盖时提供奖励；二级升级所附新基地不提供探险奖励，仅增加风暴位。<span class="pg">p.7</span><span class="pg">p.12</span></li>
   <li>机库的站点购买与能量换建材为择一，后者次数等于版图工程师图标数。<span class="pg">p.7</span></li>
   <li>探险标记推进后腾出的下行空位自下一轮起方可放置新探险牌。<span class="pg">p.7</span></li>
-  <li>规划阶段免费保留 1 张牌或支付 2 能量保留 2 张，二者择一；保留牌置于个人展示区。<span class="pg">p.9</span></li>
+  <li>规划阶段免费保留 1 张牌或支付 2 能量保留 2 张，二者择一；保留牌置于个人展示区。牌堆里只有探险牌与项目牌，站点不是卡牌、无法在规划阶段保留。<span class="pg">p.4</span><span class="pg">p.9</span></li>
   <li>行动阶段每回合恰好执行六个行动之一或跳过，直至全员跳过。<span class="pg">p.9</span></li>
   <li>放置探险者后先取得位置奖励，再执行齿轮效果；行动位一经占据即不再可用。<span class="pg">p.10</span></li>
   <li>港口常驻行动位永不视为占据，任意数量探险者均可激活；其余行动位占据后封锁。<span class="pg">p.10</span></li>
@@ -641,7 +645,7 @@
   <li>自第一列取专家额外获得 1 金币，自第三列取专家额外支付 1 金币，中间列无附加。<span class="pg">p.10</span></li>
   <li>任务协调员按万能专家计入所在列图标，飞行员与机修师不提供额外图标。<span class="pg">p.10</span></li>
   <li>港口与专家行动板块的四格限制区内每人仅可放置 1 名探险者，全场两处区域合计至多执行两次。<span class="pg">p.11</span></li>
-  <li>建站点须先取得站点，站点基地工程师图标数不得超过<b>你的</b>版图工程师图标总数；基地建成后视为已探索冰原。<span class="pg">p.11</span></li>
+  <li>建站点须先取得站点，站点基地工程师图标数不得超过<b>你的</b>版图工程师图标总数；基地建成后视为已探索冰原。站点在准备阶段用「机库」购买后放入预备区，不是规划阶段保留的卡牌。<span class="pg">p.7</span><span class="pg">p.11</span></li>
   <li>升级按一级、二级、三级顺序建造，并须满足在场要求；相邻的两个己方升级站点各扣 3 胜利点。<span class="pg">p.12</span><span class="pg">p.17</span></li>
   <li>雷达板块的「激活雷达效果」与「购买卡牌」按任意顺序执行，二者均在同一行动内完成。<span class="pg">p.13</span></li>
   <li>跳过时仅可保留 1 名未用探险者，其余未用探险者与站点不予保留；第 5 轮末各人另获 1 块预报板块。<span class="pg">p.16</span></li>
