@@ -54,8 +54,17 @@
   h3{font-size:20px; color:var(--red); margin:24px 0 6px;
     font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;}
   h4{font-size:17px; color:var(--wk); margin:18px 0 4px;
+  .annex{margin:26px 0 10px; padding:16px 20px 6px;
+    border:1px solid var(--line); border-left:5px solid var(--accent);
+    border-radius:0 12px 12px 0; background:var(--bone2);
+    scroll-margin-top:18px;}
+  .annex .annex-h{font-size:19px; color:var(--accent-d); margin:0 0 6px;}
+  .annex table.ref th{background:var(--card);}
+  .annex figure{margin:14px 0 8px;}
     font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;}
   p{margin:10px 0;}
+  main a{color:var(--accent-d); text-decoration:none; border-bottom:1px dotted var(--accent);}
+  main a:hover{color:var(--red); border-bottom-color:var(--red);}
   ul,ol{margin:10px 0 10px 4px; padding-left:22px;}
   li{margin:5px 0;}
   b{color:var(--red-d);}
@@ -132,23 +141,23 @@
       <li><a href="#components">2 · 配件</a></li>
       <li><a href="#setup-common">3 · 公共设置</a></li>
       <li><a href="#setup-player">4 · 玩家设置</a></li>
+      <li><a href="#annex-train" style="padding-left:22px;font-size:12.5px;opacity:.85;">↳ 附录 5 · 车票卡</a></li>
       <li><a href="#cards">5 · 卡牌与邀请</a></li>
+      <li><a href="#annex-cards" style="padding-left:22px;font-size:12.5px;opacity:.85;">↳ 附录 2 · 卡牌奖励</a></li>
       <li><a href="#central">6 · 中央版图</a></li>
+      <li><a href="#annex-wishes" style="padding-left:22px;font-size:12.5px;opacity:.85;">↳ 附录 4 · 爱丽丝的心愿</a></li>
       <li><a href="#courtier">7 · 朝臣版图</a></li>
       <li><a href="#turn">8 · 回合结构</a></li>
       <li><a href="#actions">9 · 行动总则</a></li>
       <li><a href="#hearts">10 · 红心 · 百花花园</a></li>
+      <li><a href="#annex-flowers" style="padding-left:22px;font-size:12.5px;opacity:.85;">↳ 附录 1 · 花（永久加成）</a></li>
       <li><a href="#spades">11 · 黑桃 · 国王信使</a></li>
       <li><a href="#clubs">12 · 梅花 · 双子之树</a></li>
+      <li><a href="#annex-bookmarks" style="padding-left:22px;font-size:12.5px;opacity:.85;">↳ 附录 3 · 书签</a></li>
       <li><a href="#diamonds">13 · 方块 · 矮胖子之墙</a></li>
       <li><a href="#examples">14 · 回合示例</a></li>
       <li><a href="#endgame">15 · 游戏结束与终局计分</a></li>
       <li><a href="#solo">16 · 单人模式 · 黛娜</a></li>
-      <li><a href="#annex-flowers">附录 1 · 花（永久加成）</a></li>
-      <li><a href="#annex-cards">附录 2 · 卡牌邀请奖励</a></li>
-      <li><a href="#annex-bookmarks">附录 3 · 书签</a></li>
-      <li><a href="#annex-wishes">附录 4 · 爱丽丝的心愿</a></li>
-      <li><a href="#annex-train">附录 5 · 车票卡</a></li>
       <li><a href="#annex-symbols">附录 6 · 符号表</a></li>
       <li><a href="#variants">变体规则</a></li>
       <li><a href="#credits">制作人员</a></li>
@@ -236,7 +245,7 @@
       <li><b>黑色立方体：</b>拿 5 个黑色立方体，放入上锁储藏区。</li>
       <li><b>起始手牌与牌库：</b>拿取你颜色的 10 张基础卡，洗混后面朝下放到抽牌区，抽取 3 张组成起始手牌。</li>
       <li><b>玩家提示板块：</b>拿取你颜色的玩家提示板块，放在朝臣版图旁。<br><b>声望（IP）轨道：</b>把你颜色的声望标记放到环绕中央版图的声望轨道“0”位上。</li>
-      <li><b>车票卡 · 选择：</b>每位玩家获得 2 张车票卡。秘密选择 1 张，并决定使用其白色面还是红色面。第一局游戏可以直接发标有星星的 4 张。</li>
+      <li><b>车票卡 · 选择：</b>每位玩家获得 2 张车票卡。秘密选择 1 张，并决定使用其白色面还是红色面。第一局游戏可以直接发标有星星的 4 张。（16 张车票卡的全表见本节末尾的<a href="#annex-train">附录 5</a>。）</li>
     </ol>
     <div class="callout note"><b>车票卡 · 结算：</b>同时翻开所选的车票卡。按回合顺序，玩家获得所选卡上标示的全部奖励。</div>
     <div class="callout"><b>注意：</b>只获得卡面明确标示的奖励；这些奖励可能与在该地点执行行动时的标准奖励不同。</div>
@@ -245,7 +254,40 @@
       <img src="Queen_Alice_Rules_images/page_06.jpg" alt="玩家设置">
       <figcaption>玩家设置与车票卡（原书第 6 页）</figcaption>
     </figure>
+<div class="annex" id="annex-train">
+    <h3 class="annex-h">附录 5 · 车票卡</h3>
+
+    <p>每张车票卡一面偏红、一面偏白，两面奖励对称（红/白对应）。以下按卡面条目整理：</p>
+    <div class="two">
+      <div>
+        <div class="req"><b>红心类 · 第 1 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 蓝花。<b>行动</b>：把你编号最小的红/白红心放到图示格。移除或放置红心均不收取奖励。</div>
+        <div class="req"><b>红心类 · 第 2 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 粉花。<b>行动</b>：同上。</div>
+        <div class="req"><b>红心类 · 第 3 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 橙花。<b>行动</b>：同上。</div>
+        <div class="req"><b>红心类 · 第 4 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 黄花。<b>行动</b>：同上。</div>
+        <div class="req"><b>双子类 · 第 1 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 枚图示的每回合书签。<b>行动</b>：把你的红/白双子放到树底标“1”的格。不收取任何书本。</div>
+        <div class="req"><b>双子类 · 第 2 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 枚图示的每回合书签。<b>行动</b>：同上。</div>
+        <div class="req"><b>双子类 · 第 3 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 枚图示的每回合书签。<b>行动</b>：同上。</div>
+      </div>
+      <div>
+        <div class="req"><b>双子类 · 第 4 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 枚图示的每回合书签。<b>行动</b>：同上。</div>
+        <div class="req"><b>方块类 · 第 1 张</b>：6 时间 + 1 樱桃蛋糕/黄油吐司。<b>行动</b>：把价值 2 点时间的红/白方块放到墙上底行第一列（从矮胖子数起）。移除或放置方块均不收取奖励。</div>
+        <div class="req"><b>方块类 · 第 2 张</b>：5 时间 + 1 樱桃蛋糕/黄油吐司 + 1 爪印（此项不获得时间）。<b>行动</b>：把价值 1 爪印的红/白方块放到墙上底行第三列（从矮胖子数起）。</div>
+        <div class="req"><b>方块类 · 第 3 张</b>：4 时间 + 1 樱桃蛋糕/黄油吐司 + 1 铜卡（取自市场中央铜格）。<b>行动</b>：把价值 1 铜卡的红/白方块放到墙上第二行第二列（从矮胖子数起）。</div>
+        <div class="req"><b>方块类 · 第 4 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 黑色立方体作为图示资源。<b>行动</b>：把价值 1 黑色立方体的红/白方块放到墙上第二行第四列（从矮胖子数起）。</div>
+        <div class="req"><b>黑桃类 · 第 1 张</b>：2 时间 + 1 樱桃蛋糕/黄油吐司 + 1 银卡（取自市场左侧银格）。<b>行动</b>：你的红/白信使前进 2 步。移动信使不收取奖励。</div>
+        <div class="req"><b>黑桃类 · 第 2 张</b>：4 时间 + 1 樱桃蛋糕/黄油吐司 + 邀请 1 张卡。<b>行动</b>：你的红/白信使前进 3 步。移动信使不收取奖励。</div>
+        <div class="req"><b>黑桃类 · 第 3 张</b>：1 樱桃蛋糕/黄油吐司 + 1 金卡（取自市场左侧金格）。<b>行动</b>：你的红/白信使前进 1 步。移动信使不收取奖励。</div>
+        <div class="req"><b>黑桃类 · 第 4 张</b>：4 时间 + 1 樱桃蛋糕/黄油吐司 + 1 铜卡（取自市场左侧铜格）。<b>行动</b>：你的红/白信使前进 2 步。移动信使不收取奖励。</div>
+      </div>
+    </div>
+    <figure>
+      <img src="Queen_Alice_Rules_images/page_26.jpg" alt="附录5 车票卡">
+      <figcaption>附录 5 · 车票卡（原书第 26 页）</figcaption>
+    </figure>  </div>
+
     <p>完成以上步骤后，加冕的筹备工作就可以开始了。</p>
+
+  
   </section>
 
   <section id="cards">
@@ -264,6 +306,54 @@
       <figcaption>如何游玩 · 卡牌结构（原书第 7 页）</figcaption>
     </figure>
     <div class="callout"><b>本节摘要：</b>卡牌按层级分级（基础、铜、银、金）。卡面标示要在棋盘上移动的棋子类型与颜色（左上）；打出该卡时获得的打出奖励（左下）；弃除该卡时获得的弃除奖励（右下）；以及终局计分时用邀请行动裁掉该卡可得的邀请奖励 IP（右上）。</div>
+
+  <div class="annex" id="annex-cards">
+    <h3 class="annex-h">附录 2 · 卡牌（打出 / 弃除奖励与邀请奖励）</h3>
+
+    <h4>打出与弃除奖励（按棋子类型 × 卡牌等级）</h4>
+    <p>每张棋子卡有<b>打出奖励</b>（打出时立刻获得）与<b>弃除奖励</b>（回合开始弃除时获得）。</p>
+    <table class="ref">
+      <tr><th>棋子</th><th>基础/铜卡</th><th>银卡</th><th>金卡</th></tr>
+      <tr><td><b>兵</b></td>
+        <td>打出：邀请 1 张卡。<br>弃除：1 资源。</td>
+        <td>打出：1 资源 + 邀请 1 张卡。<br>弃除：1 爪印。</td>
+        <td>打出：1 自选资源 + 邀请 1 张卡。<br>弃除：2 爪印。</td></tr>
+      <tr><td><b>马</b></td>
+        <td>打出：1 点时间。<br>弃除：1 资源。</td>
+        <td>打出：2 点时间。<br>弃除：3 点时间。</td>
+        <td>打出：3 点时间。<br>弃除：4 点时间。</td></tr>
+      <tr><td><b>象</b></td>
+        <td>打出：2 IP。<br>弃除：1 资源。</td>
+        <td>打出：4 IP。<br>弃除：1 资源 + 2 IP。</td>
+        <td>打出：6 IP。<br>弃除：1 资源 + 4 IP。</td></tr>
+      <tr><td><b>车</b></td>
+        <td>打出：减免 1 个资源。<br>弃除：1 资源。</td>
+        <td>打出：减免 1 个自选资源。<br>弃除：1 个自选资源。</td>
+        <td>打出：减免 2 个自选资源。<br>弃除：解锁并分配 1 个黑色立方体到标示资源。</td></tr>
+      <tr><td><b>王</b></td>
+        <td>打出：弃除一张基础或铜卡并获得其弃除奖励。<br>弃除：购入 1 张铜卡。</td>
+        <td>打出：弃除一张基础、铜或银卡并获得其弃除奖励。<br>弃除：购入 1 张铜卡 + 1 点时间。</td>
+        <td>打出：弃除任意层级的卡并获得其弃除奖励。<br>弃除：购入 1 张银卡 + 1 点时间。</td></tr>
+      <tr><td><b>后</b></td>
+        <td>打出：俘获 1 枚对方颜色的兵。<br>弃除：邀请 1 张卡。</td>
+        <td>打出：俘获对方颜色中除王/后外的任意棋子。<br>弃除：邀请 1 张卡 + 1 点时间。</td>
+        <td>打出：俘获对方颜色中除王/后外的任意棋子，并获得 2 个对方颜色爪印。<br>弃除：邀请 2 张卡。</td></tr>
+    </table>
+    <div class="callout note"><b>王的通用规则（ALL）：</b>无论王的棋子停在哪里，你都可以执行你想执行的任何行动。</div>
+    <h4>邀请奖励（Invitation Bonuses）</h4>
+    <div class="skill"><div class="name">固定 IP</div><p>若此卡被邀请，获得标示的 IP。</p></div>
+    <div class="skill"><div class="name">同类型同色 ×2</div><p>若此卡被邀请，每有一张被邀请的同类型同色卡（包括本卡）获得 2 IP。</p></div>
+    <div class="skill"><div class="name">同类型任意色 ×2</div><p>若此卡被邀请，每有一张被邀请的同类型卡（任意颜色，包括本卡）获得 2 IP。</p></div>
+    <div class="skill"><div class="name">每张购入卡 ×1</div><p>若此卡被邀请，每有一张购入的卡获得 1 IP。包括所有铜、银、金卡——无论被邀请、在牌库、手牌还是弃牌堆。</p></div>
+    <div class="skill"><div class="name">每张受邀卡 ×1</div><p>若此卡被邀请，每有一张被邀请的卡获得 1 IP。</p></div>
+    <figure>
+      <img src="Queen_Alice_Rules_images/page_22.jpg" alt="附录2 邀请奖励">
+      <figcaption>附录 2 · 卡牌：邀请奖励（原书第 22 页下半）</figcaption>
+    </figure>
+    <figure>
+      <img src="Queen_Alice_Rules_images/page_23.jpg" alt="附录2 卡牌奖励">
+      <figcaption>附录 2 · 卡牌：打出与弃除奖励（原书第 23 页）</figcaption>
+    </figure>  </div>
   </section>
 
   <section id="central">
@@ -290,7 +380,7 @@
       <li><b>6 · 爱丽丝的心愿</b>：当爱丽丝抵达一格<b>心愿格</b>（计分条件）时：<ul>
         <li>从陈列区移除 1 个皇冠，放到该心愿板块上，作为该心愿待结算的提醒，然后结算路径格上标示的声望。</li>
         <li>完成你的整个回合，包括任何重复行动。</li>
-        <li>回合结束时，所有玩家按该心愿的条件计分。之后皇冠弃除。</li></ul></li>
+        <li>回合结束时，所有玩家按该心愿的条件计分。之后皇冠弃除。</li></ul>（16 种心愿的计分条件见本节末尾的<a href="#annex-wishes">附录 4</a>。）</li>
       <li><b>7 · 王座格</b>：当红或白爱丽丝走到路径终点进入王座格时，爱丽丝将以该颜色加冕为女王。从陈列区移除 1 个皇冠并弃除。王座格只能被一个爱丽丝棋子占据，但另一颜色的爱丽丝仍可继续推进至其路径终点。</li>
     </ul>
     <p>当某个爱丽丝棋子无法再推进时，该颜色的后续推进改为获得 <b>5 IP</b> 并移除 1 个皇冠。</p>
@@ -330,6 +420,34 @@
       <figcaption>皇冠陈列区、猫咪轨道与卡牌市场（原书第 9 页）</figcaption>
     </figure>
     <div class="callout"><b>本节摘要：</b>中央版图围绕行动与计分展开。棋盘的行决定资源奖励，列决定行动。爱丽丝的路径授予声望、触发心愿计分，并决定爱丽丝将成为红女王、白女王还是两者皆是。皇冠陈列区记录剩余皇冠并触发游戏结束。猫咪轨道在游戏中授予奖励并影响终局计分。卡牌市场是玩家购入更强新卡的地方。推进爱丽丝路径与猫咪轨道，尤其是获得皇冠，是赚取声望并取胜的主要途径。</div>
+
+  <div class="annex" id="annex-wishes">
+    <h3 class="annex-h">附录 4 · 爱丽丝的心愿</h3>
+
+    <p>每块心愿板块有黄色起始面与白金升级面（获得 8 人时代加冕升级后使用白金面数值）。</p>
+    <table class="ref">
+      <tr><th>心愿</th><th>起始</th><th>白金</th></tr>
+      <tr><td>你移除的每枚红心（红白加总）</td><td>2 IP</td><td>4 IP</td></tr>
+      <tr><td>你的双子走的每一步（红白加总，取各双子所在格底部的数字）</td><td>3 IP</td><td>6 IP</td></tr>
+      <tr><td>你移除的每枚方块（红白加总）</td><td>2 IP</td><td>4 IP</td></tr>
+      <tr><td>你的信使走的每一步（红白加总）</td><td>1 IP</td><td>2 IP</td></tr>
+      <tr><td>你的每对红白红心（已移除）</td><td>5 IP</td><td>9 IP</td></tr>
+      <tr><td>红白双子配对同步走的每一步（取各双子所在格底部的数字）</td><td>7 IP</td><td>12 IP</td></tr>
+      <tr><td>红白信使配对同步走的每一步</td><td>2 IP</td><td>4 IP</td></tr>
+      <tr><td>你的每对红白方块（已移除）</td><td>5 IP</td><td>9 IP</td></tr>
+      <tr><td>你的每对同类型花</td><td>7 IP</td><td>12 IP</td></tr>
+      <tr><td>每本书：未花掉的剩余书本，加上你拥有的书签板块上印的书本数，上限 20 本</td><td>1 IP（上限 20/40）</td><td>2 IP</td></tr>
+      <tr><td>信使抵达的每个铜区与金区格（红白加总步数）</td><td>2 IP</td><td>3 IP</td></tr>
+      <tr><td>你放置在矮胖子所在层或其下方的每枚方块（红白加总）</td><td>3 IP</td><td>5 IP</td></tr>
+      <tr><td>每 3 朵不同类型的花</td><td>11 IP</td><td>16 IP</td></tr>
+      <tr><td>你拥有的每枚即时或每回合书签</td><td>3 IP</td><td>5 IP</td></tr>
+      <tr><td>你越过的每个印章</td><td>5 IP</td><td>8 IP</td></tr>
+      <tr><td>墙的每一条含有你方块的列（红白加总）</td><td>3 IP</td><td>5 IP</td></tr>
+    </table>
+    <figure>
+      <img src="Queen_Alice_Rules_images/page_25.jpg" alt="附录4 心愿">
+      <figcaption>附录 4 · 爱丽丝的心愿（原书第 25 页）</figcaption>
+    </figure>  </div>
   </section>
 
   <section id="courtier">
@@ -379,7 +497,7 @@
     <h3>b · 打出一张牌</h3>
     <p>从手牌再选一张打出，叠放在刚弃除的那张卡上。</p>
     <ul>
-      <li><b>打出奖励：</b>若打出的卡标有打出奖励，立刻获得。奖励中的折扣每回合只能生效一次。<b>注意：基础卡没有打出奖励。</b></li>
+      <li><b>打出奖励：</b>若打出的卡标有打出奖励，立刻获得。奖励中的折扣每回合只能生效一次。<b>注意：基础卡没有打出奖励。</b>（各棋子 × 卡牌等级的全表见<a href="#annex-cards">附录 2</a>。）</li>
       <li><b>移动或营救：</b>打出卡上标示的棋子。<ul>
         <li><b>移动</b>：按标准国际象棋规则（见棋子走法提示卡）在棋盘上移动棋子。<b>注意：兵永远不能移动超过一格。</b></li>
         <li><b>营救</b>：你也可以改为“营救”一枚该类型的被俘棋子（你的或对手的）。被营救的棋子当回合不能移动。</li></ul></li>
@@ -459,7 +577,7 @@
       <li><b>第 5 枚红心放置后</b>：获得一个皇冠。</li>
     </ul>
     <ul>
-      <li><b>花朵：</b>大部分奖励是花朵，它们在游戏中给你<b>永久加成</b>。可以把收集到的花朵标记放在提示板块上以便记住这些加成。（各项加成的详情见附录 1。）</li>
+      <li><b>花朵：</b>大部分奖励是花朵，它们在游戏中给你<b>永久加成</b>。可以把收集到的花朵标记放在提示板块上以便记住这些加成。（各项加成的详情见本节末尾的<a href="#annex-flowers">附录 1</a>。）</li>
       <li><b>园丁休息：</b>若种植后园丁所在区域没有空格了，把园丁放回其休息位。</li>
     </ul>
     <div class="ex">Carmen 支付 1 点茶把园丁移到指定区域（A）。她支付 2 个樱桃蛋糕（B）种下一丛红玫瑰（C），并按她版图上的标示获得一张银卡（D）。她用红心标记盖住花园里的一个黄花奖励格，于是从供应区拿取 1 个黄花标记（E）。</div>
@@ -469,6 +587,35 @@
       <img src="Queen_Alice_Rules_images/page_14.jpg" alt="红心行动">
       <figcaption>红心 · 百花花园（原书第 14 页）</figcaption>
     </figure>
+
+  <div class="annex" id="annex-flowers">
+    <h3 class="annex-h">附录 1 · 花（永久加成）</h3>
+
+    <p>在红心版图上，玩家可以获得授予永久加成的花。同类型第二朵花会提升加成；允许持有超过两朵同类型花，但不再提供额外好处。</p>
+    <h4>粉玫瑰（Rose）</h4>
+    <ul>
+      <li><b>1 朵</b>：免费使用棋盘上的通用行动列。</li>
+      <li><b>2 朵</b>：若打出的棋子停在棋盘四条中央行之一，除资源外再获得标示数量的时间。</li>
+    </ul>
+    <h4>黄花</h4>
+    <ul>
+      <li><b>1 朵</b>：手牌上限永久提高到 5 张。</li>
+      <li><b>2 朵</b>：购卡时可进入卡牌市场任意层级，作为额外费用或奖励——可支付 1 点时间升一层，或获得 1 点时间降一层（例如花 2 点时间把铜卡升为金卡，或得 2 点时间把金卡降为铜卡）。先选层级并支付或获得时间，再购卡并支付其费用（如有）。</li>
+    </ul>
+    <h4>蓝花</h4>
+    <ul>
+      <li><b>1 朵</b>：购买资源的费用从 3 点时间降为 2 点时间。</li>
+      <li><b>2 朵</b>：获得 1 点茶换 2 点时间的能力，次数不限。</li>
+    </ul>
+    <h4>橙花</h4>
+    <ul>
+      <li><b>1 朵</b>：重复行动的费用从 6 点时间降为 5 点时间。</li>
+      <li><b>2 朵</b>：执行重复行动的费用减免 1 个任意资源。</li>
+    </ul>
+    <figure>
+      <img src="Queen_Alice_Rules_images/page_22.jpg" alt="附录1 花">
+      <figcaption>附录 1 · 花（永久加成）（原书第 22 页上半）</figcaption>
+    </figure>  </div>
   </section>
 
   <section id="spades">
@@ -518,7 +665,7 @@
       黄色箭头标有两种费用，取决于移动的双子：樱桃蛋糕（红双子）或黄油吐司（白双子）。<br>
       黑色箭头只标一种费用，无论移动哪个双子都一样。</li>
       <li><b>获得奖励：</b>拿走移动落格上的所有实体书本标记。若格上印有书本，你再获得一个标记（印有多种颜色时任选一种颜色），以及其他标示的奖励。<b>不要</b>收取你抵达时已被书本标记盖住的任何印制奖励。因此，首个落在一个有实体书本标记格子的玩家会获得两本书，而标记被拿走后到访该格的后续玩家获得一本书加另一个印制奖励。</li>
-      <li><b>购买书签（可选）：</b>花书本购买一枚书签。可以检视所有可用书签并任选。书签提供即时奖励、永久加成，或终局计分 IP。</li>
+      <li><b>购买书签（可选）：</b>花书本购买一枚书签。可以检视所有可用书签并任选。书签提供即时奖励、永久加成，或终局计分 IP。（全表见本节末尾的<a href="#annex-bookmarks">附录 3</a>。）</li>
     </ol>
     <div class="callout note"><b>注意：</b>多个棋子可以占据同一格。格子的高度标在其下方的书签图标内。</div>
     <h4>里程碑奖励</h4>
@@ -533,6 +680,44 @@
       <img src="Queen_Alice_Rules_images/page_16.jpg" alt="梅花行动">
       <figcaption>梅花 · 双子之树（原书第 16 页）</figcaption>
     </figure>
+
+  <div class="annex" id="annex-bookmarks">
+    <h3 class="annex-h">附录 3 · 书签</h3>
+
+    <h4>即时（INSTANT）</h4>
+    <table class="ref">
+      <tr><th>费用</th><th>效果</th></tr>
+      <tr><td>任意 2 本书</td><td>获得 2 点时间。</td></tr>
+      <tr><td>2 本白书</td><td>获得标示数量的标示颜色爪印。<b>仅限 3–4 人游戏</b>。</td></tr>
+      <tr><td>2 本白书 + 1 本绿书</td><td>获得标示的迷你行动（红心或方块）。</td></tr>
+    </table>
+    <h4>每回合（ONCE PER TURN）</h4>
+    <p class="note" style="color:var(--ink-soft)">使用时翻面，休整时翻回。以下费用除注明外均为 1 本白书 + 1 本绿书：</p>
+    <table class="ref">
+      <tr><th>费用</th><th>效果</th></tr>
+      <tr><td>1 白 + 1 绿</td><td>若你本回合解锁了黑色立方体，获得 2 点时间。</td></tr>
+      <tr><td>1 白 + 1 绿</td><td>若你本回合俘获了棋子，获得 2 点时间。</td></tr>
+      <tr><td>1 白 + 1 绿</td><td>若你本回合购入了卡，获得 2 点时间。</td></tr>
+      <tr><td>1 白 + 1 绿</td><td>若你本回合营救了棋子，获得 2 点时间。</td></tr>
+      <tr><td>1 白 + 1 绿</td><td>若你本回合邀请了卡，获得 2 点时间。</td></tr>
+      <tr><td>1 白 + 1 绿</td><td>若你推动了任一爱丽丝，获得 3 点时间。</td></tr>
+      <tr><td>1 白 + 2 绿</td><td>执行黑桃/方块/红心行动时，减免 1 个樱桃蛋糕或 1 个黄油吐司。</td></tr>
+      <tr><td>1 白 + 2 绿</td><td>执行黑桃/方块/红心行动时，减免 1 点茶。</td></tr>
+    </table>
+    <h4>终局计分（FINAL SCORING）</h4>
+    <table class="ref">
+      <tr><th>费用</th><th>效果</th></tr>
+      <tr><td>1 白 + 1 蓝</td><td>标示颜色的每个爪印 2 IP。上限 10 步。</td></tr>
+      <tr><td>1 白 + 2 蓝</td><td>每个解锁的黑色立方体 6 IP。上限 5 个。</td></tr>
+      <tr><td>1 白 + 1 蓝</td><td>标示颜色的每张受邀卡 2 IP。百搭卡按两色计。上限 10 张。</td></tr>
+      <tr><td>1 白 + 2 蓝</td><td>时钟上剩余的每点时间 3 IP。上限 10 点。</td></tr>
+      <tr><td>1 白 + 1 蓝</td><td>每张购入的铜卡与银卡 2 IP（上限 10 张）；每张购入的金卡 4 IP（上限 5 张）。</td></tr>
+      <tr><td>1 白 + 2 蓝</td><td>你沿红/白爱丽丝路径每前进一格 8 IP。（在朝臣版图上查红心与方块的进度，在其行动版图上查黑桃与梅花的进度。）</td></tr>
+    </table>
+    <figure>
+      <img src="Queen_Alice_Rules_images/page_24.jpg" alt="附录3 书签">
+      <figcaption>附录 3 · 书签（原书第 24 页）</figcaption>
+    </figure>  </div>
   </section>
 
   <section id="diamonds">
@@ -591,8 +776,8 @@
         <li><b>未到 ×1</b>：该颜色的心愿不计分。</li>
         <li><b>×1 与 ×2 之间</b>：从该颜色的心愿中自选一个计分。</li>
         <li><b>超过 ×2</b>：该颜色的两个心愿都计分。</li></ul></li>
-      <li><b>受邀宾客：</b>把你所有已邀请卡的邀请奖励（卡面右上角标示）加总计分。（见附录 2。）</li>
-      <li><b>书签：</b>若有终局计分书签，现在加总计其 IP。</li>
+      <li><b>受邀宾客：</b>把你所有已邀请卡的邀请奖励（卡面右上角标示）加总计分。（见<a href="#annex-cards">附录 2</a>「卡牌」。）</li>
+      <li><b>书签：</b>若有终局计分书签，现在加总计其 IP。（书签全表见<a href="#annex-bookmarks">附录 3</a>「终局计分」。）</li>
     </ol>
     <h3>终局计分示例</h3>
     <div class="req">游戏结束，爱丽丝加冕为红女王。红爱丽丝的心愿通过翻到白金面升级（A）。此外，由于加冕为红色，每位玩家为其获得的每个红皇冠结算 8 IP。Vera 有 2 个红皇冠：一个来自在百花花园种下她全部的红玫瑰丛，一个来自在矮胖子之墙砌完她全部的红砖。因此她结算 16 IP（2 × 8）。她还因登上双子树顶获得过 1 个白皇冠。但由于加冕为红色，这个白皇冠不授予额外 IP。</div>
@@ -670,175 +855,10 @@
     </figure>
   </section>
 
-  <section id="annex-flowers">
-    <h2 class="sec">附录 1 · 花（永久加成）</h2>
-    <p>在红心版图上，玩家可以获得授予永久加成的花。同类型第二朵花会提升加成；允许持有超过两朵同类型花，但不再提供额外好处。</p>
-    <h3>粉玫瑰（Rose）</h3>
-    <ul>
-      <li><b>1 朵</b>：免费使用棋盘上的通用行动列。</li>
-      <li><b>2 朵</b>：若打出的棋子停在棋盘四条中央行之一，除资源外再获得标示数量的时间。</li>
-    </ul>
-    <h3>黄花</h3>
-    <ul>
-      <li><b>1 朵</b>：手牌上限永久提高到 5 张。</li>
-      <li><b>2 朵</b>：购卡时可进入卡牌市场任意层级，作为额外费用或奖励——可支付 1 点时间升一层，或获得 1 点时间降一层（例如花 2 点时间把铜卡升为金卡，或得 2 点时间把金卡降为铜卡）。先选层级并支付或获得时间，再购卡并支付其费用（如有）。</li>
-    </ul>
-    <h3>蓝花</h3>
-    <ul>
-      <li><b>1 朵</b>：购买资源的费用从 3 点时间降为 2 点时间。</li>
-      <li><b>2 朵</b>：获得 1 点茶换 2 点时间的能力，次数不限。</li>
-    </ul>
-    <h3>橙花</h3>
-    <ul>
-      <li><b>1 朵</b>：重复行动的费用从 6 点时间降为 5 点时间。</li>
-      <li><b>2 朵</b>：执行重复行动的费用减免 1 个任意资源。</li>
-    </ul>
-    <figure>
-      <img src="Queen_Alice_Rules_images/page_22.jpg" alt="附录1 花与附录2 卡牌">
-      <figcaption>附录 1 · 花 ／ 附录 2 · 卡牌（原书第 22 页）</figcaption>
-    </figure>
-  </section>
 
-  <section id="annex-cards">
-    <h2 class="sec">附录 2 · 卡牌</h2>
-    <h3>打出与弃除奖励（按棋子类型 × 卡牌等级）</h3>
-    <p>每张棋子卡有<b>打出奖励</b>（打出时立刻获得）与<b>弃除奖励</b>（回合开始弃除时获得）。</p>
-    <table class="ref">
-      <tr><th>棋子</th><th>基础/铜卡</th><th>银卡</th><th>金卡</th></tr>
-      <tr><td><b>兵</b></td>
-        <td>打出：邀请 1 张卡。<br>弃除：1 资源。</td>
-        <td>打出：1 资源 + 邀请 1 张卡。<br>弃除：1 爪印。</td>
-        <td>打出：1 自选资源 + 邀请 1 张卡。<br>弃除：2 爪印。</td></tr>
-      <tr><td><b>马</b></td>
-        <td>打出：1 点时间。<br>弃除：1 资源。</td>
-        <td>打出：2 点时间。<br>弃除：3 点时间。</td>
-        <td>打出：3 点时间。<br>弃除：4 点时间。</td></tr>
-      <tr><td><b>象</b></td>
-        <td>打出：2 IP。<br>弃除：1 资源。</td>
-        <td>打出：4 IP。<br>弃除：1 资源 + 2 IP。</td>
-        <td>打出：6 IP。<br>弃除：1 资源 + 4 IP。</td></tr>
-      <tr><td><b>车</b></td>
-        <td>打出：减免 1 个资源。<br>弃除：1 资源。</td>
-        <td>打出：减免 1 个自选资源。<br>弃除：1 个自选资源。</td>
-        <td>打出：减免 2 个自选资源。<br>弃除：解锁并分配 1 个黑色立方体到标示资源。</td></tr>
-      <tr><td><b>王</b></td>
-        <td>打出：弃除一张基础或铜卡并获得其弃除奖励。<br>弃除：购入 1 张铜卡。</td>
-        <td>打出：弃除一张基础、铜或银卡并获得其弃除奖励。<br>弃除：购入 1 张铜卡 + 1 点时间。</td>
-        <td>打出：弃除任意层级的卡并获得其弃除奖励。<br>弃除：购入 1 张银卡 + 1 点时间。</td></tr>
-      <tr><td><b>后</b></td>
-        <td>打出：俘获 1 枚对方颜色的兵。<br>弃除：邀请 1 张卡。</td>
-        <td>打出：俘获对方颜色中除王/后外的任意棋子。<br>弃除：邀请 1 张卡 + 1 点时间。</td>
-        <td>打出：俘获对方颜色中除王/后外的任意棋子，并获得 2 个对方颜色爪印。<br>弃除：邀请 2 张卡。</td></tr>
-    </table>
-    <div class="callout note"><b>王的通用规则（ALL）：</b>无论王的棋子停在哪里，你都可以执行你想执行的任何行动。</div>
-    <h3>邀请奖励（Invitation Bonuses）</h3>
-    <div class="skill"><div class="name">固定 IP</div><p>若此卡被邀请，获得标示的 IP。</p></div>
-    <div class="skill"><div class="name">同类型同色 ×2</div><p>若此卡被邀请，每有一张被邀请的同类型同色卡（包括本卡）获得 2 IP。</p></div>
-    <div class="skill"><div class="name">同类型任意色 ×2</div><p>若此卡被邀请，每有一张被邀请的同类型卡（任意颜色，包括本卡）获得 2 IP。</p></div>
-    <div class="skill"><div class="name">每张购入卡 ×1</div><p>若此卡被邀请，每有一张购入的卡获得 1 IP。包括所有铜、银、金卡——无论被邀请、在牌库、手牌还是弃牌堆。</p></div>
-    <div class="skill"><div class="name">每张受邀卡 ×1</div><p>若此卡被邀请，每有一张被邀请的卡获得 1 IP。</p></div>
-    <figure>
-      <img src="Queen_Alice_Rules_images/page_23.jpg" alt="附录2 卡牌奖励">
-      <figcaption>附录 2 · 卡牌：打出与弃除奖励（原书第 23 页）</figcaption>
-    </figure>
-  </section>
 
-  <section id="annex-bookmarks">
-    <h2 class="sec">附录 3 · 书签</h2>
-    <h3>即时（INSTANT）</h3>
-    <table class="ref">
-      <tr><th>费用</th><th>效果</th></tr>
-      <tr><td>任意 2 本书</td><td>获得 2 点时间。</td></tr>
-      <tr><td>2 本白书</td><td>获得标示数量的标示颜色爪印。<b>仅限 3–4 人游戏</b>。</td></tr>
-      <tr><td>2 本白书 + 1 本绿书</td><td>获得标示的迷你行动（红心或方块）。</td></tr>
-    </table>
-    <h3>每回合（ONCE PER TURN）</h3>
-    <p class="note" style="color:var(--ink-soft)">使用时翻面，休整时翻回。以下费用除注明外均为 1 本白书 + 1 本绿书：</p>
-    <table class="ref">
-      <tr><th>费用</th><th>效果</th></tr>
-      <tr><td>1 白 + 1 绿</td><td>若你本回合解锁了黑色立方体，获得 2 点时间。</td></tr>
-      <tr><td>1 白 + 1 绿</td><td>若你本回合俘获了棋子，获得 2 点时间。</td></tr>
-      <tr><td>1 白 + 1 绿</td><td>若你本回合购入了卡，获得 2 点时间。</td></tr>
-      <tr><td>1 白 + 1 绿</td><td>若你本回合营救了棋子，获得 2 点时间。</td></tr>
-      <tr><td>1 白 + 1 绿</td><td>若你本回合邀请了卡，获得 2 点时间。</td></tr>
-      <tr><td>1 白 + 1 绿</td><td>若你推动了任一爱丽丝，获得 3 点时间。</td></tr>
-      <tr><td>1 白 + 2 绿</td><td>执行黑桃/方块/红心行动时，减免 1 个樱桃蛋糕或 1 个黄油吐司。</td></tr>
-      <tr><td>1 白 + 2 绿</td><td>执行黑桃/方块/红心行动时，减免 1 点茶。</td></tr>
-    </table>
-    <h3>终局计分（FINAL SCORING）</h3>
-    <table class="ref">
-      <tr><th>费用</th><th>效果</th></tr>
-      <tr><td>1 白 + 1 蓝</td><td>标示颜色的每个爪印 2 IP。上限 10 步。</td></tr>
-      <tr><td>1 白 + 2 蓝</td><td>每个解锁的黑色立方体 6 IP。上限 5 个。</td></tr>
-      <tr><td>1 白 + 1 蓝</td><td>标示颜色的每张受邀卡 2 IP。百搭卡按两色计。上限 10 张。</td></tr>
-      <tr><td>1 白 + 2 蓝</td><td>时钟上剩余的每点时间 3 IP。上限 10 点。</td></tr>
-      <tr><td>1 白 + 1 蓝</td><td>每张购入的铜卡与银卡 2 IP（上限 10 张）；每张购入的金卡 4 IP（上限 5 张）。</td></tr>
-      <tr><td>1 白 + 2 蓝</td><td>你沿红/白爱丽丝路径每前进一格 8 IP。（在朝臣版图上查红心与方块的进度，在其行动版图上查黑桃与梅花的进度。）</td></tr>
-    </table>
-    <figure>
-      <img src="Queen_Alice_Rules_images/page_24.jpg" alt="附录3 书签">
-      <figcaption>附录 3 · 书签（原书第 24 页）</figcaption>
-    </figure>
-  </section>
 
-  <section id="annex-wishes">
-    <h2 class="sec">附录 4 · 爱丽丝的心愿</h2>
-    <p>每块心愿板块有黄色起始面与白金升级面（获得 8 人时代加冕升级后使用白金面数值）。</p>
-    <table class="ref">
-      <tr><th>心愿</th><th>起始</th><th>白金</th></tr>
-      <tr><td>你移除的每枚红心（红白加总）</td><td>2 IP</td><td>4 IP</td></tr>
-      <tr><td>你的双子走的每一步（红白加总，取各双子所在格底部的数字）</td><td>3 IP</td><td>6 IP</td></tr>
-      <tr><td>你移除的每枚方块（红白加总）</td><td>2 IP</td><td>4 IP</td></tr>
-      <tr><td>你的信使走的每一步（红白加总）</td><td>1 IP</td><td>2 IP</td></tr>
-      <tr><td>你的每对红白红心（已移除）</td><td>5 IP</td><td>9 IP</td></tr>
-      <tr><td>红白双子配对同步走的每一步（取各双子所在格底部的数字）</td><td>7 IP</td><td>12 IP</td></tr>
-      <tr><td>红白信使配对同步走的每一步</td><td>2 IP</td><td>4 IP</td></tr>
-      <tr><td>你的每对红白方块（已移除）</td><td>5 IP</td><td>9 IP</td></tr>
-      <tr><td>你的每对同类型花</td><td>7 IP</td><td>12 IP</td></tr>
-      <tr><td>每本书：未花掉的剩余书本，加上你拥有的书签板块上印的书本数，上限 20 本</td><td>1 IP（上限 20/40）</td><td>2 IP</td></tr>
-      <tr><td>信使抵达的每个铜区与金区格（红白加总步数）</td><td>2 IP</td><td>3 IP</td></tr>
-      <tr><td>你放置在矮胖子所在层或其下方的每枚方块（红白加总）</td><td>3 IP</td><td>5 IP</td></tr>
-      <tr><td>每 3 朵不同类型的花</td><td>11 IP</td><td>16 IP</td></tr>
-      <tr><td>你拥有的每枚即时或每回合书签</td><td>3 IP</td><td>5 IP</td></tr>
-      <tr><td>你越过的每个印章</td><td>5 IP</td><td>8 IP</td></tr>
-      <tr><td>墙的每一条含有你方块的列（红白加总）</td><td>3 IP</td><td>5 IP</td></tr>
-    </table>
-    <figure>
-      <img src="Queen_Alice_Rules_images/page_25.jpg" alt="附录4 心愿">
-      <figcaption>附录 4 · 爱丽丝的心愿（原书第 25 页）</figcaption>
-    </figure>
-  </section>
 
-  <section id="annex-train">
-    <h2 class="sec">附录 5 · 车票卡</h2>
-    <p>每张车票卡一面偏红、一面偏白，两面奖励对称（红/白对应）。以下按卡面条目整理：</p>
-    <div class="two">
-      <div>
-        <div class="req"><b>红心类 · 第 1 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 蓝花。<b>行动</b>：把你编号最小的红/白红心放到图示格。移除或放置红心均不收取奖励。</div>
-        <div class="req"><b>红心类 · 第 2 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 粉花。<b>行动</b>：同上。</div>
-        <div class="req"><b>红心类 · 第 3 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 橙花。<b>行动</b>：同上。</div>
-        <div class="req"><b>红心类 · 第 4 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 黄花。<b>行动</b>：同上。</div>
-        <div class="req"><b>双子类 · 第 1 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 枚图示的每回合书签。<b>行动</b>：把你的红/白双子放到树底标“1”的格。不收取任何书本。</div>
-        <div class="req"><b>双子类 · 第 2 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 枚图示的每回合书签。<b>行动</b>：同上。</div>
-        <div class="req"><b>双子类 · 第 3 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 枚图示的每回合书签。<b>行动</b>：同上。</div>
-      </div>
-      <div>
-        <div class="req"><b>双子类 · 第 4 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 枚图示的每回合书签。<b>行动</b>：同上。</div>
-        <div class="req"><b>方块类 · 第 1 张</b>：6 时间 + 1 樱桃蛋糕/黄油吐司。<b>行动</b>：把价值 2 点时间的红/白方块放到墙上底行第一列（从矮胖子数起）。移除或放置方块均不收取奖励。</div>
-        <div class="req"><b>方块类 · 第 2 张</b>：5 时间 + 1 樱桃蛋糕/黄油吐司 + 1 爪印（此项不获得时间）。<b>行动</b>：把价值 1 爪印的红/白方块放到墙上底行第三列（从矮胖子数起）。</div>
-        <div class="req"><b>方块类 · 第 3 张</b>：4 时间 + 1 樱桃蛋糕/黄油吐司 + 1 铜卡（取自市场中央铜格）。<b>行动</b>：把价值 1 铜卡的红/白方块放到墙上第二行第二列（从矮胖子数起）。</div>
-        <div class="req"><b>方块类 · 第 4 张</b>：3 时间 + 1 樱桃蛋糕/黄油吐司 + 1 黑色立方体作为图示资源。<b>行动</b>：把价值 1 黑色立方体的红/白方块放到墙上第二行第四列（从矮胖子数起）。</div>
-        <div class="req"><b>黑桃类 · 第 1 张</b>：2 时间 + 1 樱桃蛋糕/黄油吐司 + 1 银卡（取自市场左侧银格）。<b>行动</b>：你的红/白信使前进 2 步。移动信使不收取奖励。</div>
-        <div class="req"><b>黑桃类 · 第 2 张</b>：4 时间 + 1 樱桃蛋糕/黄油吐司 + 邀请 1 张卡。<b>行动</b>：你的红/白信使前进 3 步。移动信使不收取奖励。</div>
-        <div class="req"><b>黑桃类 · 第 3 张</b>：1 樱桃蛋糕/黄油吐司 + 1 金卡（取自市场左侧金格）。<b>行动</b>：你的红/白信使前进 1 步。移动信使不收取奖励。</div>
-        <div class="req"><b>黑桃类 · 第 4 张</b>：4 时间 + 1 樱桃蛋糕/黄油吐司 + 1 铜卡（取自市场左侧铜格）。<b>行动</b>：你的红/白信使前进 2 步。移动信使不收取奖励。</div>
-      </div>
-    </div>
-    <figure>
-      <img src="Queen_Alice_Rules_images/page_26.jpg" alt="附录5 车票卡">
-      <figcaption>附录 5 · 车票卡（原书第 26 页）</figcaption>
-    </figure>
-  </section>
 
   <section id="annex-symbols">
     <h2 class="sec">附录 6 · 符号表</h2>
